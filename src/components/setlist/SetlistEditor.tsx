@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
-import SongLibrarySidebar from '@/features/create_setlist/components/sidebar/SongLibrarySidebar';
 import Setlist from '@/components/setlist/Setlist';
 import type { SongLibrarySidebarProps } from '@/features/create_setlist/components/sidebar/SongLibrarySidebar';
 import type { SetlistProps } from '@/components/setlist/Setlist';
 import FiltersProvider from '@/context/filters/FiltersProvider';
-import SetlistsSidebar from '@/features/review_setlists/saved_setlists_sidebar/SetlistsSidebar';
+
+import JointSidebars from '@/components/setlist/JointSidebars';
 
 // Contains the song library sidebar and the setlist form. Drag and drop is
 // wired per-element with pragmatic-drag-and-drop; the single monitor lives in
@@ -52,12 +52,7 @@ const SetlistEditor = ({
       className="flex w-full"
     >
       <FiltersProvider>
-        {/* If the setlist sidebar is on a page with a collapsible sidebar (review setlist page), display it. */}
-        {collapsibleLibrary && <SetlistsSidebar />}
-
-        {(!collapsibleLibrary || libraryOpen) && (
-          <SongLibrarySidebar {...sidebar} />
-        )}
+        <JointSidebars sidebar={sidebar} collapsibleLibrary={collapsibleLibrary} libraryOpen={libraryOpen} />
 
         <Setlist
           {...setlist}

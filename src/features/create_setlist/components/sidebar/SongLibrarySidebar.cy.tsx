@@ -25,12 +25,21 @@ describe('<SongLibrarySidebar>', () => {
     },
   ];
 
-  it('mounts and shows the headers.', () => {
+  const mountSidebar = () => {
+    const setlistInsert = cy.stub().as('setlistInsert');
     cy.mount(
       <MemoryRouter>
-        <SongLibrarySidebar songs={songs} />
+        <SongLibrarySidebar
+          songs={songs}
+          setlistInsert={setlistInsert}
+          setlistLength={2}
+        />
       </MemoryRouter>,
     );
+  };
+
+  it('mounts and shows the headers.', () => {
+    mountSidebar();
 
     cy.get('h1').should('be.visible').and('contain.text', 'Library');
     cy.get('h2')
@@ -39,11 +48,7 @@ describe('<SongLibrarySidebar>', () => {
   });
 
   it('renders a tile per library song', () => {
-    cy.mount(
-      <MemoryRouter>
-        <SongLibrarySidebar songs={songs} />
-      </MemoryRouter>,
-    );
+    mountSidebar();
 
     cy.get('[data-cy=tile]').should('have.length', 2);
   });

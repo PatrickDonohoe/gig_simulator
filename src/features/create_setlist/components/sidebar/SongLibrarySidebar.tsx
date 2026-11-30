@@ -3,6 +3,9 @@ import type { SongType } from '@/types/SongType';
 import SidebarShell from '@/layouts/components/SidebarShell';
 import { useContainerDrop } from '@/hooks/use_setlist/useDndTile';
 import SongLibraryTile from '@/features/create_setlist/components/sidebar/song_library_tile/SongLibraryTile';
+import type { UseFieldArrayInsert } from 'react-hook-form';
+import type { FormValues } from '@/hooks/use_setlist/useSetlist';
+// import SongSearchbar from '@/components/song_searchbar/SongSearchbar';
 
 /**
  * The song library. Shows every library song that isn't already in the setlist
@@ -12,9 +15,15 @@ import SongLibraryTile from '@/features/create_setlist/components/sidebar/song_l
 
 export interface SongLibrarySidebarProps {
   songs: SongType[];
+  setlistInsert: UseFieldArrayInsert<FormValues, 'setlist'>;
+  setlistLength: number;
 }
 
-const SongLibrarySidebar = ({ songs }: SongLibrarySidebarProps) => {
+const SongLibrarySidebar = ({
+  songs,
+  setlistInsert,
+  setlistLength,
+}: SongLibrarySidebarProps) => {
   const { ref, isOver } = useContainerDrop(
     { dndType: 'sidebar-container' },
     (drag) => drag.dndType === 'setlist-row' && drag.rowKind === 'song',
@@ -27,6 +36,11 @@ const SongLibrarySidebar = ({ songs }: SongLibrarySidebarProps) => {
     address: 'add-song',
   };
 
+  /**
+   * Songs.length > 0 ? songs list ( filtered songs length > 0 ? results : no
+   * results ) : no data found
+   */
+
   return (
     <SidebarShell headerProps={headerProps} variant="panel">
       <div
@@ -35,7 +49,14 @@ const SongLibrarySidebar = ({ songs }: SongLibrarySidebarProps) => {
         className={`flex min-h-0 flex-1 flex-col items-center gap-2 overflow-y-auto p-4 ${isOver ? 'bg-accent' : 'bg-menu'}`}
       >
         {songs.length > 0 ? (
-          songs.map((song) => <SongLibraryTile key={song.id} song={song} />)
+          songs.map((song) => (
+            <SongLibraryTile
+              key={song.id}
+              song={song}
+              setlistInsert={setlistInsert}
+              setlistLength={setlistLength}
+            />
+          ))
         ) : (
           <NoDataFound text="No songs to place. Add one, or drag a song back here from the setlist." />
         )}

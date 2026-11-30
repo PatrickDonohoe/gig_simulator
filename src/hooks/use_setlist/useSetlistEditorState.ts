@@ -45,6 +45,8 @@ const useSetlistEditorState = (
     reset(resetData ? undefined : data);
   });
 
+  const setlistSongLength: number = setlistArr.filter(item => item.kind === 'song').length
+
   const commonTileProps: Pick<
     CommonTileProps,
     'control' | 'register' | 'setValue' | 'getValues' | 'getSongData'
@@ -58,6 +60,8 @@ const useSetlistEditorState = (
 
   const sidebar: SongLibrarySidebarProps = {
     songs: sidebarSongs,
+    setlistInsert,
+    setlistLength: setlistSongLength
   };
 
   const setlist: SetlistProps = {
