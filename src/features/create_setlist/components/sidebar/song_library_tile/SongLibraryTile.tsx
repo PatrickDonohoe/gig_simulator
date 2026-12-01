@@ -1,5 +1,15 @@
 import { useState } from 'react';
-import { createPortal } from 'react-dom';
+import {
+  useFloating,
+  useClick,
+  useInteractions,
+  useDismiss,
+  FloatingPortal,
+  autoUpdate,
+  offset,
+  flip,
+  shift,
+} from '@floating-ui/react';
 
 import type { SongType } from '@/types/SongType';
 import {
@@ -27,22 +37,43 @@ const SongLibraryTile = ({
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const { ref, dragging } = useLibraryTile<HTMLElement>(song.id);
 
+  const {
+    refs: { setReference, setFloating },
+    floatingStyles,
+    context,
+  } = useFloating({
+    open: isMenuOpen,
+    onOpenChange: setIsMenuOpen,
+    placement: 'bottom-end',
+    strategy: 'fixed',
+    middleware: [offset(8), flip(), shift({ padding: 8 })],
+    whileElementsMounted: autoUpdate,
+  });
+
+  const dismiss = useDismiss(context);
+
+  const click = useClick(context);
+
+  const { getReferenceProps, getFloatingProps } = useInteractions([
+    click,
+    dismiss,
+  ]);
+
   const songLength: DurationInput = timeBreakdown(song.duration ?? 0);
 
   const options: number[] = Array.from(
-    { length: setlistLength },
+    { length: setlistLength + 1 },
     (_, i) => i + 1,
   );
-
   return (
     <article
       ref={ref}
       data-cy="tile"
       data-song-id={`tile-${song.id}`}
-      className={`flex max-h-18 w-full cursor-grab justify-between items-center overflow-hidden rounded-xl border border-border-bold bg-bg-main p-2 text-text-main ${dragging ? 'opacity-40' : ''}`}
+      className={`flex max-h-18 max-w-60 min-w-40 cursor-grab items-center justify-between gap-2 overflow-hidden rounded-xl border border-border-bold bg-bg-main p-2 text-text-main sm:w-full ${dragging ? 'opacity-40' : ''}`}
     >
-      <div className="">
-        <span data-cy="song_title" className="truncate underline pr-2">
+      <div className="flex flex-wrap">
+        <span data-cy="song_title" className="max-w-30 truncate pr-2 underline">
           {song.title || 'unknown'}
         </span>
         <span>
@@ -52,21 +83,33 @@ const SongLibraryTile = ({
       </div>
 
       {/* Add song to setlist or display setlist menu with options for where to insert the song. */}
-      <button aria-label="Add to setlist" onClick={() => setIsMenuOpen(true)} className='w-11'>
+      <button
+        aria-label="Add to setlist"
+        className="w-11"
+        ref={setReference}
+        {...getReferenceProps()}
+      >
         <PlusSign aria-hidden="true" focusable="false" className="size-11" />
       </button>
 
       {/* Menu portal for song placement options */}
-      {isMenuOpen &&
-        createPortal(
-          <MoveTileForm
-            songId={song.id}
-            options={options}
-            setlistInsert={setlistInsert}
-            onDone={() => setIsMenuOpen(false)}
-          />,
-          document.body,
-        )}
+      {isMenuOpen && (
+        <FloatingPortal>
+          <div
+            className="z-10 bg-menu"
+            ref={setFloating}
+            {...getFloatingProps()}
+            style={floatingStyles}
+          >
+            <MoveTileForm
+              songId={song.id}
+              options={options}
+              setlistInsert={setlistInsert}
+              onDone={() => setIsMenuOpen(false)}
+            />
+          </div>
+        </FloatingPortal>
+      )}
     </article>
   );
 };

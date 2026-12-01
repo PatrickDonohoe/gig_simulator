@@ -10,7 +10,8 @@ const Navbar = () => {
   return (
     <nav
       id="navbar"
-      className="flex items-center gap-1 sm:gap-2 bg-bg-main px-4 py-2 md:gap-4"
+      // className="flex max-w-164 grow items-center gap-1 bg-bg-main px-4 py-2 sm:gap-2 lg:gap-4"
+      className="flex justify-around max-w-164 grow items-center bg-bg-main mx-4 py-2 "
     >
       <NavbarLink
         address={paths.createSetlist}

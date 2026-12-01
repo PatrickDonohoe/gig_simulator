@@ -4,8 +4,8 @@ import Branding from '@/layouts/components/Branding';
 
 const HeaderLayout = () => {
   return (
-    <header className="flex w-max min-w-full items-center justify-between border-b-4 border-border-bold px-4">
-      <div id="branding-navbar" className="flex items-center gap-4 md:gap-8">
+    <header className="flex w-full items-center border-b-4 border-border-bold px-4">
+      <div id="branding-navbar" className="flex grow items-center">
         <Branding />
 
         <Navbar />

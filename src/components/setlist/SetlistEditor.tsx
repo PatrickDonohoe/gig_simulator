@@ -49,7 +49,7 @@ const SetlistEditor = ({
     <form
       data-cy="setlist-form"
       onSubmit={setlist.commonTileProps.onClick}
-      className="flex w-full"
+      className="flex flex-col grow sm:grow-0 sm:flex-row w-full"
     >
       <FiltersProvider>
         <JointSidebars sidebar={sidebar} collapsibleLibrary={collapsibleLibrary} libraryOpen={libraryOpen} />

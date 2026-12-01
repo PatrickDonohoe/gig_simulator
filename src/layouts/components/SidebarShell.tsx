@@ -25,7 +25,7 @@ const variantStyles: Record<SidebarVariant, { aside: string; card: string }> = {
     card: 'border-r-2 border-border-bold bg-bg-main',
   },
   panel: {
-    aside: 'max-w-80 grow mr-2',
+    aside: 'w-full sm:max-w-80 grow mr-2',
     card: 'mb-2 border border-border-bold bg-menu shadow-md',
   },
 };

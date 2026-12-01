@@ -41,7 +41,7 @@ const Setlist = ({
     <section
       id="setlist"
       data-cy="setlist-shell"
-      className="flex min-h-0 w-full flex-6 flex-col gap-2 bg-bg-main"
+      className="flex min-h-0 grow w-full flex-col gap-2 bg-bg-main mb-2"
     >
       <SetlistHeader setlistDuration={setlistDuration}>
         <input
@@ -57,7 +57,7 @@ const Setlist = ({
         <button
           data-cy="submit"
           type="submit"
-          className="order-2 flex max-w-40 flex-row items-center justify-center gap-2 rounded-lg border-2 border-accent bg-primary p-1 font-semibold text-accent disabled:border-menu disabled:bg-menu disabled:text-gray-500 lg:text-lg @md:order-3"
+          className="order-2 max-w-40 text-center rounded-lg border-2 border-accent bg-primary p-1 font-semibold text-accent disabled:border-menu disabled:bg-menu disabled:text-gray-500 @md:order-3"
           disabled={!isDirty}
         >
           {submitLabel ?? '+ Save Setlist'}
@@ -69,6 +69,7 @@ const Setlist = ({
         data-cy="error"
         name="setlistName"
         errors={errors}
+        className="text-red-500 text-center"
       />
 
       <HeaderFilters />

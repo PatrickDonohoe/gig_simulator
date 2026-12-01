@@ -47,8 +47,9 @@ const SidebarHeader = ({
       className="flex flex-none flex-col overflow-hidden border-b border-border-bold font-semibold text-text-main"
     >
       <div
-        className={`flex flex-col items-center justify-between gap-2 p-2 lg:flex-row ${styles.titleRow}`}
+        className={`flex flex-row sm:flex-col items-center justify-between gap-2 p-2 lg:flex-row ${styles.titleRow}`}
       >
+        <div className="invisible sm:hidden w-28"></div>
         <h1 data-cy="h1" className={`text-xl ${styles.title}`}>
           {header}
         </h1>
@@ -56,7 +57,7 @@ const SidebarHeader = ({
         <Link
           id="sidebar-header-button"
           to={address}
-          className="flex-none rounded-xl border bg-bg-main px-2 py-1 text-sm whitespace-nowrap hover:bg-bg-surface hover:text-text-muted"
+          className="text-center rounded-xl border bg-bg-main px-2 py-1 text-sm whitespace-nowrap hover:bg-bg-surface hover:text-text-muted w-28"
         >
           {buttonText}
         </Link>

@@ -46,7 +46,7 @@ const SongLibrarySidebar = ({
       <div
         data-cy="library_wrapper"
         ref={ref}
-        className={`flex min-h-0 flex-1 flex-col items-center gap-2 overflow-y-auto p-4 ${isOver ? 'bg-accent' : 'bg-menu'}`}
+        className={`flex flex-wrap min-h-0 sm:flex-col items-center gap-2 overflow-y-auto p-4 ${isOver ? 'bg-accent' : 'bg-menu'}`}
       >
         {songs.length > 0 ? (
           songs.map((song) => (
