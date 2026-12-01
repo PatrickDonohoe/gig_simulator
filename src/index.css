@@ -41,7 +41,6 @@
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
-    flex: auto;
     flex-direction: row;
     justify-content: center;
     align-items: center;

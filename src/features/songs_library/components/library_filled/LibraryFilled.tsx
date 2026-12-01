@@ -40,7 +40,7 @@ const LibraryFilled = () => {
         >
           <div
             id="view-switching-buttons"
-            className="flex divide-x-2 divide-border-bold rounded-md border-2 border-border-bold bg-bg-main text-text-main shadow-xl"
+            className="flex justify-self-start divide-x-2 divide-border-bold rounded-md border-2 border-border-bold bg-bg-main text-text-main shadow-xl"
           >
             <button
               id="tile-button"
