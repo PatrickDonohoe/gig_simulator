@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 
+import ChevronToggle from '@/components/buttons/ChevronToggle';
+
 // This component is positioned at the top of the aside and contains the sidebar title and button.
 
 export type SidebarVariant = 'nav' | 'panel';
@@ -9,6 +11,8 @@ export interface SideHeaderProps {
   buttonText: string;
   header2: string;
   address: string;
+  isOpen: boolean;
+  toggleOpen: () => void;
 }
 
 interface SidebarHeaderProps extends SideHeaderProps {
@@ -37,8 +41,10 @@ const SidebarHeader = ({
   buttonText,
   header2,
   address,
+  isOpen,
+  toggleOpen,
   variant = 'panel',
-}: SidebarHeaderProps) => {
+}: SidebarHeaderProps) => {  
   const styles = variantStyles[variant];
 
   return (
@@ -47,17 +53,20 @@ const SidebarHeader = ({
       className="flex flex-none flex-col overflow-hidden border-b border-border-bold font-semibold text-text-main"
     >
       <div
-        className={`flex flex-row sm:flex-col items-center justify-between gap-2 p-2 lg:flex-row ${styles.titleRow}`}
+        className={`flex flex-row items-center justify-between gap-2 p-2 sm:flex-col lg:flex-row ${styles.titleRow}`}
       >
-        <div className="invisible sm:hidden w-28"></div>
-        <h1 data-cy="h1" className={`text-xl ${styles.title}`}>
-          {header}
-        </h1>
+        <div className="invisible w-28 sm:hidden"></div>
+        <div className="flex items-center gap-1">
+          <h1 data-cy="h1" className={`text-xl ${styles.title}`}>
+            {header}
+          </h1>
+          <ChevronToggle isOpen={isOpen} toggleOpen={toggleOpen} />
+        </div>
 
         <Link
           id="sidebar-header-button"
           to={address}
-          className="text-center rounded-xl border bg-bg-main px-2 py-1 text-sm whitespace-nowrap hover:bg-bg-surface hover:text-text-muted w-28"
+          className="w-28 rounded-xl border bg-bg-main px-2 py-1 text-center text-sm whitespace-nowrap hover:bg-bg-surface hover:text-text-muted"
         >
           {buttonText}
         </Link>

@@ -72,7 +72,8 @@ const SongLibraryTile = ({
       data-song-id={`tile-${song.id}`}
       className={`flex max-h-18 max-w-60 min-w-40 cursor-grab items-center justify-between gap-2 overflow-hidden rounded-xl border border-border-bold bg-bg-main p-2 text-text-main sm:w-full ${dragging ? 'opacity-40' : ''}`}
     >
-      <div className="flex flex-wrap">
+      {/* <div className="flex flex-wrap"> */}
+      <div className="grid">
         <span data-cy="song_title" className="max-w-30 truncate pr-2 underline">
           {song.title || 'unknown'}
         </span>
@@ -89,7 +90,11 @@ const SongLibraryTile = ({
         ref={setReference}
         {...getReferenceProps()}
       >
-        <PlusSign aria-hidden="true" focusable="false" className="size-11" />
+        <PlusSign
+          aria-hidden="true"
+          focusable="false"
+          className="hover:text-text-muted size-11"
+        />
       </button>
 
       {/* Menu portal for song placement options */}

@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 import NoDataFound from '@/components/NoDataFound';
 import type { SongType } from '@/types/SongType';
 import SidebarShell from '@/layouts/components/SidebarShell';
@@ -24,6 +26,10 @@ const SongLibrarySidebar = ({
   setlistInsert,
   setlistLength,
 }: SongLibrarySidebarProps) => {
+  const [isOpen, setIsOpen] = useState<boolean>(true);
+  
+  const toggleOpen = () => setIsOpen((prev) => !prev);
+
   const { ref, isOver } = useContainerDrop(
     { dndType: 'sidebar-container' },
     (drag) => drag.dndType === 'setlist-row' && drag.rowKind === 'song',
@@ -34,6 +40,8 @@ const SongLibrarySidebar = ({
     buttonText: 'Add Song +',
     header2: 'Choose a song, and drag it to your setlist.',
     address: 'add-song',
+    isOpen,
+    toggleOpen,
   };
 
   /**
@@ -41,12 +49,17 @@ const SongLibrarySidebar = ({
    * results ) : no data found
    */
 
+  /**
+   * sm or larger library wrapper must be visible.
+   * mobile should follow open/closed state
+   */
+
   return (
     <SidebarShell headerProps={headerProps} variant="panel">
       <div
         data-cy="library_wrapper"
         ref={ref}
-        className={`flex flex-wrap min-h-0 sm:flex-col items-center gap-2 overflow-y-auto p-4 ${isOver ? 'bg-accent' : 'bg-menu'}`}
+        className={`flex-wrap min-h-0 sm:flex-col items-center gap-2 overflow-y-auto p-4 ${isOver ? 'bg-accent' : 'bg-menu'} ${isOpen ? '' : 'hidden sm:flex'}`}
       >
         {songs.length > 0 ? (
           songs.map((song) => (

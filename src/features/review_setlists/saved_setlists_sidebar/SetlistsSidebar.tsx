@@ -1,10 +1,15 @@
+import { useState } from 'react';
+
 import SidebarShell from '@/layouts/components/SidebarShell';
 import SavedSetlistTile from '@/features/review_setlists/saved_setlists_sidebar/SavedSetlistTile';
 import useReview from '@/features/review_setlists/hooks/useReview';
 
 const SetlistsSidebar = () => {
+  const [isOpen, setIsOpen] = useState<boolean>(true);
   // TODO: get array of setlists
   const { sidebarSetlists } = useReview();
+
+  const toggleOpen = () => setIsOpen(prev => !prev)
 
   const setlistHeader = {
     header: 'Setlists',
@@ -14,6 +19,8 @@ const SetlistsSidebar = () => {
         ? 'Select a setlist to review.'
         : 'Create a setlist first.',
     address: '/dash/create',
+    isOpen,
+    toggleOpen,
   };
   return (
     <SidebarShell

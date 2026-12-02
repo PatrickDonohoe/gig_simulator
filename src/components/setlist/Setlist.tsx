@@ -41,7 +41,7 @@ const Setlist = ({
     <section
       id="setlist"
       data-cy="setlist-shell"
-      className="flex min-h-0 grow w-full flex-col gap-2 bg-bg-main mb-2"
+      className="flex min-h-0 grow max-w-140 flex-col bg-bg-main mb-2 overflow-y-auto ml-2  mr-2"
     >
       <SetlistHeader setlistDuration={setlistDuration}>
         <input

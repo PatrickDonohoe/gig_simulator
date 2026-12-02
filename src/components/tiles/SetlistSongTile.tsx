@@ -24,7 +24,6 @@ const SetlistSongTile = ({
   commonTileProps,
   editable = true,
 }: SongTileProps) => {
-
   const [menuOpen, setMenuOpen] = useState(false);
 
   const {
@@ -89,7 +88,7 @@ const SetlistSongTile = ({
                 {...getReferenceProps()}
                 className="text-text-main"
               >
-                <EditMenu className="size-11" />
+                <EditMenu className="size-11 text-text-main hover:text-text-muted sm:size-6" />
               </button>
               {isMounted && (
                 <div
@@ -104,7 +103,7 @@ const SetlistSongTile = ({
                       to={`edit-song/${field.songId}`}
                       aria-label="Edit song"
                     >
-                      <Pencil className="size-6" />
+                      <Pencil className="size-11 text-text-main hover:text-text-muted sm:size-6" />
                     </Link>
 
                     <button
@@ -112,7 +111,7 @@ const SetlistSongTile = ({
                       onClick={() => onRemove(index)}
                       aria-label="Remove from setlist"
                     >
-                      <TrashCan className="size-6" />
+                      <TrashCan className="size-11 text-text-main hover:text-text-muted sm:size-6" />
                     </button>
                   </div>
                 </div>
