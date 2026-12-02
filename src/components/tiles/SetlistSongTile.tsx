@@ -1,5 +1,16 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
+import {
+  useFloating,
+  useInteractions,
+  useHover,
+  useClick,
+  useDismiss,
+  safePolygon,
+  useTransitionStyles,
+} from '@floating-ui/react';
 
+import EditMenu from '@icons/three-dots-vertical-svgrepo-com.svg?react';
 import TrashCan from '@icons/trash-can-svgrepo-com.svg?react';
 import Pencil from '@icons/edit-3-svgrepo-com.svg?react';
 import TileShell from '@/components/tiles/TileShell';
@@ -13,6 +24,36 @@ const SetlistSongTile = ({
   commonTileProps,
   editable = true,
 }: SongTileProps) => {
+
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const {
+    refs: { setReference, setFloating },
+    floatingStyles,
+    context,
+  } = useFloating({
+    open: menuOpen,
+    onOpenChange: setMenuOpen,
+    placement: 'left',
+  });
+
+  // safePolygon keeps the menu open while the pointer moves from the button onto it
+  const hover = useHover(context, { delay: 300, handleClose: safePolygon() });
+  const click = useClick(context, { ignoreMouse: true });
+  const dismiss = useDismiss(context);
+
+  const { getReferenceProps, getFloatingProps } = useInteractions([
+    hover,
+    click,
+    dismiss,
+  ]);
+
+  const { isMounted, styles } = useTransitionStyles(context, {
+    duration: 200,
+    initial: { opacity: 0, transform: 'translateX(100%)' },
+    open: { opacity: 1, transform: 'translateX(0)' },
+  });
+
   const { ref, dragging, closestEdge } = useSetlistRowTile({
     rowId: field.id,
     index,
@@ -42,21 +83,40 @@ const SetlistSongTile = ({
         actions={
           editable && (
             <>
-              <Link
-                id={`edit-button-${song.id}`}
-                to={`edit-song/${field.songId}`}
-                aria-label="Edit song"
-              >
-                <Pencil className="size-6" />
-              </Link>
-
               <button
                 type="button"
-                onClick={() => onRemove(index)}
-                aria-label="Remove from setlist"
+                ref={setReference}
+                {...getReferenceProps()}
+                className="text-text-main"
               >
-                <TrashCan className="size-6" />
+                <EditMenu className="size-11" />
               </button>
+              {isMounted && (
+                <div
+                  ref={setFloating}
+                  {...getFloatingProps()}
+                  style={floatingStyles}
+                  className="overflow-hidden"
+                >
+                  <div style={styles} className="flex items-center gap-2">
+                    <Link
+                      id={`edit-button-${song.id}`}
+                      to={`edit-song/${field.songId}`}
+                      aria-label="Edit song"
+                    >
+                      <Pencil className="size-6" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => onRemove(index)}
+                      aria-label="Remove from setlist"
+                    >
+                      <TrashCan className="size-6" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </>
           )
         }

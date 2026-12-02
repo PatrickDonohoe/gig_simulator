@@ -18,7 +18,7 @@ const NavbarLink = ({ address, label, icon }: NavLinkProps) => {
         {icon}
       </div>
 
-      <span className="hidden text-sm md:inline lg:text-base">
+      <span className="hidden text-sm md:inline ">
         {label}
       </span>
     </NavLink>
