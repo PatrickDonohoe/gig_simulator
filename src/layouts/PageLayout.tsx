@@ -31,7 +31,7 @@ const PageLayout = () => {
       >
         <HeaderLayout />
 
-        <div id="page-layout-content" className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <div id="page-layout-content" className="flex min-h-0 flex-1 flex-col overflow-y-auto pr-3">
           <Outlet />
         </div>
       </div>

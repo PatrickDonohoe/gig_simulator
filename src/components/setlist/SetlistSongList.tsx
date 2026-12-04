@@ -83,9 +83,9 @@ const SetlistSongList = ({
         >
           <h2
             data-cy="fallback-title"
-            className="flex h-full items-center text-center text-lg font-semibold text-text-main"
+            className="flex h-full items-center text-center text-lg font-semibold text-text-main max-w-68"
           >
-            Drag or select songs with the plus button to add songs from your library to make a setlist.
+            Drag or select songs with the plus button to create a setlist.
           </h2>
         </div>
       ) : (

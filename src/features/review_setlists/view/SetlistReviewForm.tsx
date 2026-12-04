@@ -24,7 +24,7 @@ const SetlistReviewForm = () => {
   );
 
   return (
-    <div id="setlist-review-form" className="flex min-h-0 flex-1">
+    <div id="setlist-review-form" className="">
       <SetlistEditor
         sidebar={sidebar}
         setlist={{ ...setlist, submitLabel: 'Save changes' }}

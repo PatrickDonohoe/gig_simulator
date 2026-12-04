@@ -5,7 +5,7 @@ import type { SongLibrarySidebarProps } from '@/features/create_setlist/componen
 import type { SetlistProps } from '@/components/setlist/Setlist';
 import FiltersProvider from '@/context/filters/FiltersProvider';
 
-import JointSidebars from '@/components/setlist/JointSidebars';
+import JointSidebars from '@/layouts/components/JointSidebars';
 
 // Contains the song library sidebar and the setlist form. Drag and drop is
 // wired per-element with pragmatic-drag-and-drop; the single monitor lives in

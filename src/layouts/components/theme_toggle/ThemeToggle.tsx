@@ -13,20 +13,25 @@ const ThemeToggle = () => {
   return (
     <button
       data-cy="button"
-      className="group w-20 flex-none rounded-full border-2 border-border-bold bg-bg-surface p-1 text-text-muted hover:border-accent hover:bg-bg-main hover:text-text-main"
+      type='button'
+      role='switch'
+      aria-checked={isDark}
+      aria-label='Dark mode'
+      className="group w-20 flex-none rounded-full border-2 border-border-bold bg-bg-surface p-1 text-text-muted hover:border-accent hover:bg-bg-main hover:text-text-main focus-visible:outline-2 focus-visible:outline-accent"
       onClick={() => handleTheme(isDark ? 'light' : 'dark')}
     >
       <div
         data-cy="toggle"
-        className={`relative size-8 ${!isDark && 'translate-x-full'}`}
+        aria-hidden="true"
+        className={`relative size-8 ${isDark ? '' : 'translate-x-full'}`}
       >
         <Moon
           data-cy="moon"
-          className={`absolute inset-0 h-full w-full transition-all duration-300 ease-in-out ${isDark ? `${visible} group-hover:translate-x-1` : notVisible}`}
+          className={`absolute inset-0 h-full w-full transition-all duration-300 ease-in-out motion-reduce:transition-none ${isDark ? `${visible} group-hover:translate-x-1` : notVisible}`}
         />
         <Sun
           data-cy="sun"
-          className={`absolute inset-0 h-full w-full transition-all duration-300 ease-in-out ${isDark ? notVisible : `${visible} group-hover:-translate-x-1`}`}
+          className={`absolute inset-0 h-full w-full transition-all duration-300 ease-in-out motion-reduce:transition-none ${isDark ? notVisible : `${visible} group-hover:-translate-x-1`}`}
         />
       </div>
     </button>

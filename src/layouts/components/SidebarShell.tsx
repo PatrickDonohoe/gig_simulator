@@ -21,11 +21,11 @@ interface SideShellProps {
  */
 const variantStyles: Record<SidebarVariant, { aside: string; card: string }> = {
   nav: {
-    aside: 'w-40 flex-none mr-4 lg:w-56',
+    aside: 'sm:w-40 flex-none lg:w-56',
     card: 'border-r-2 border-border-bold bg-bg-main',
   },
   panel: {
-    aside: 'w-full sm:max-w-80 grow mr-2',
+    aside: 'w-full sm:max-w-68 grow mr-2',
     card: 'mb-2 border border-border-bold bg-menu shadow-md',
   },
 };
@@ -42,7 +42,7 @@ const SidebarShell = ({
   return (
     <aside
       id="sidebar"
-      className={`flex min-h-0 flex-col ${styles.aside} ${className}`}
+      className={`flex min-h-0 flex-col border-b-2 border-border-bold ${styles.aside} ${className}`}
     >
       <section
         data-cy={dataCy}

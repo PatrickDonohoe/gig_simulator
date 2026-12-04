@@ -55,7 +55,7 @@ const SidebarHeader = ({
       <div
         className={`flex flex-row items-center justify-between gap-2 p-2 sm:flex-col lg:flex-row ${styles.titleRow}`}
       >
-        <div className="invisible w-28 sm:hidden"></div>
+        <div className="invisible w-28 sm:hidden" aria-hidden="true"></div>
         <div className="flex items-center gap-1">
           <h1 data-cy="h1" className={`text-xl ${styles.title}`}>
             {header}

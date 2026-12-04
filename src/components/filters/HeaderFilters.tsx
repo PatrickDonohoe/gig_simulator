@@ -13,6 +13,7 @@ const HeaderFilters = () => {
   const { activeFilters, handleFilter, resetFilters } = useFilters();
 
   const toggleOpen = () => setIsOpen((prev) => !prev);
+
   return (
     <section id='header-filters' className="flex flex-row flex-wrap items-center justify-center gap-1 space-x-2 px-2 pb-4">
       <div className="flex items-center gap-1">
@@ -25,6 +26,7 @@ const HeaderFilters = () => {
           toggleOpen={toggleOpen}
         />
       </div>
+      
       <div
         data-cy="filters"
         className={`${isOpen ? 'flex' : 'hidden'} flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-lg border-2 border-border-bold p-2`}

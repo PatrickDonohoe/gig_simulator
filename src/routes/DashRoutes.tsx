@@ -35,7 +35,7 @@ export const DashRoutes: RouteObject[] = [
         children: [
           {
             Component: SetlistReviewForm,
-            children: [{ index: true }, ...SongFormRoutes],
+            children: [{ index: true, element: null }, ...SongFormRoutes],
           },
           { path: 'perform', Component: PerformancePage },
         ],

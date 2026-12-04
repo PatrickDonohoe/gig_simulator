@@ -1,7 +1,7 @@
 import type { FieldErrors } from 'react-hook-form';
 import { ErrorMessage } from '@hookform/error-message';
 
-import type { FormValues } from '../../hooks/use_setlist/useSetlist';
+import type { FormValues } from '@/hooks/use_setlist/useSetlist';
 import SetlistHeader from '@/components/setlist/SetlistHeader';
 import SetlistSongList, {
   type SongListProps,
@@ -41,7 +41,7 @@ const Setlist = ({
     <section
       id="setlist"
       data-cy="setlist-shell"
-      className="flex min-h-0 grow max-w-140 flex-col bg-bg-main mb-2 overflow-y-auto ml-2  mr-2"
+      className="flex min-h-0 grow max-w-140 flex-col bg-bg-main mb-2 ml-2  mr-2"
     >
       <SetlistHeader setlistDuration={setlistDuration}>
         <input
