@@ -84,11 +84,12 @@ const SetlistSongTile = ({
             <>
               <button
                 type="button"
+                aria-label="Song actions"
                 ref={setReference}
                 {...getReferenceProps()}
                 className="text-text-main"
               >
-                <EditMenu className="size-11 text-text-main hover:text-text-muted sm:size-6" />
+                <EditMenu aria-hidden className="size-11 text-text-main hover:text-text-muted sm:size-6" />
               </button>
               {isMounted && (
                 <div
@@ -103,7 +104,7 @@ const SetlistSongTile = ({
                       to={`edit-song/${field.songId}`}
                       aria-label="Edit song"
                     >
-                      <Pencil className="size-11 text-text-main hover:text-text-muted sm:size-6" />
+                      <Pencil aria-hidden className="size-11 text-text-main hover:text-text-muted sm:size-6" />
                     </Link>
 
                     <button
@@ -111,7 +112,7 @@ const SetlistSongTile = ({
                       onClick={() => onRemove(index)}
                       aria-label="Remove from setlist"
                     >
-                      <TrashCan className="size-11 text-text-main hover:text-text-muted sm:size-6" />
+                      <TrashCan aria-hidden className="size-11 text-text-main hover:text-text-muted sm:size-6" />
                     </button>
                   </div>
                 </div>

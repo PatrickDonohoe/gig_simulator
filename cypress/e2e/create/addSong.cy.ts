@@ -1,6 +1,7 @@
 describe('adding song to library', () => {
   it('loads the page with the modal closed', () => {
     cy.visit('/dash/create');
+    cy.getByData('page').should('exist')
     cy.get('#song_form').should('not.exist');
   });
 

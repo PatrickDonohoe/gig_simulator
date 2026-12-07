@@ -106,6 +106,17 @@ describe('edit a saved setlist', () => {
       .filter((r): r is SongRowType => r.kind === 'song')
       .map((r) => r.songId);
 
+  // The remove button lives in a menu that opens on hover of the tile's
+  // three-dots button, so open it first.
+  const removeSong = (songId: string) => {
+    cy.get(`#tile-shell-${songId}`)
+      .find('[aria-label="Song actions"]')
+      .trigger('mouseenter');
+    cy.get(`#tile-shell-${songId}`)
+      .find('[aria-label="Remove from setlist"]')
+      .click();
+  };
+
   const expectSuccessBanner = () => {
     cy.get('#success_banner').should('exist');
     cy.get('#success_title').contains('Setlist Saved');
@@ -125,7 +136,7 @@ describe('edit a saved setlist', () => {
     it('fills the form with the saved setlist values', () => {
       visitEdit();
 
-      cy.getByData('title').should('have.value', setlist1.setlistName);
+      cy.getByData('title').should('have.text', setlist1.setlistName);
       setlistRows().should('have.length', 4);
       cy.get(`#tile-shell-${song1.id}`).should('contain.text', song1.title);
       cy.getByData('transition-notes-t1').should(
@@ -175,17 +186,21 @@ describe('edit a saved setlist', () => {
     it('enables save after an edit and disables it when the edit is undone', () => {
       visitEdit();
 
-      cy.getByData('title').type(' updated');
+      cy.getByData('edit-button').click();
+
+      cy.getByData('title-edit').type(' updated');
       cy.getByData('submit').should('be.enabled');
 
-      cy.getByData('title').clear().type(setlist1.setlistName);
+      cy.getByData('title-edit').clear().type(setlist1.setlistName);
       cy.getByData('submit').should('be.disabled');
     });
 
     it('shows a validation error and does not save when the title is cleared', () => {
       visitEdit();
 
-      cy.getByData('title').clear();
+      cy.getByData('edit-button').click();
+
+      cy.getByData('title-edit').clear();
       cy.getByData('error').should(
         'contain.text',
         'A setlist name is required.',
@@ -203,7 +218,9 @@ describe('edit a saved setlist', () => {
       const newName = 'Renamed Setlist';
       visitEdit();
 
-      cy.getByData('title').clear().type(newName);
+      cy.getByData('edit-button').click();
+
+      cy.getByData('title-edit').clear().type(newName);
       cy.getByData('submit').click();
 
       expectSuccessBanner();
@@ -215,9 +232,9 @@ describe('edit a saved setlist', () => {
       // Edit mode keeps the submitted values rather than blanking the form,
       // and the saved values become the new baseline.
       cy.location('pathname').should('eq', reviewPath);
-      cy.getByData('title').should('have.value', newName);
       setlistRows().should('have.length', 4);
       cy.getByData('submit').should('be.disabled');
+      cy.getByData('title').should('have.text', newName)
     });
 
     it('saves edited transition notes and times', () => {
@@ -248,9 +265,7 @@ describe('edit a saved setlist', () => {
     it('saves a setlist with a song removed', () => {
       visitEdit();
 
-      cy.get(`#tile-shell-${song2.id}`)
-        .find('[aria-label="Remove from setlist"]')
-        .click();
+      removeSong(song2.id);
       setlistRows().should('have.length', 3);
       cy.get(`#tile-shell-${song2.id}`).should('not.exist');
 
@@ -260,7 +275,10 @@ describe('edit a saved setlist', () => {
       storedSetlist().then((saved) => {
         expect(storedSongIds(saved)).to.deep.eq([song1.id]);
       });
-      // the removed song goes back to the library
+      // the removed song goes back to the library; dismiss the toast (it
+      // closes on click) first since it overlaps the header buttons
+      cy.get('#success_banner').click();
+      cy.get('#success_banner').should('not.exist');
       cy.contains('button', 'Add songs').click();
       cy.get(`[data-song-id=tile-${song2.id}]`).should('be.visible');
     });
@@ -316,17 +334,16 @@ describe('edit a saved setlist', () => {
       const newName = 'Reloaded Setlist';
       visitEdit();
 
-      cy.getByData('title').clear().type(newName);
-      cy.get(`#tile-shell-${song1.id}`)
-        .find('[aria-label="Remove from setlist"]')
-        .click();
+      cy.getByData('edit-button').click();
+      cy.getByData('title-edit').clear().type(newName);
+      removeSong(song1.id);
       cy.getByData('submit').click();
       expectSuccessBanner();
 
       // plain reload: no re-seeding, so this reads what the app saved
       cy.reload();
 
-      cy.getByData('title').should('have.value', newName);
+      cy.getByData('title').should('have.text', newName);
       cy.get(`#tile-shell-${song1.id}`).should('not.exist');
       cy.get(`#tile-shell-${song2.id}`).should('contain.text', song2.title);
       cy.getByData('submit').should('be.disabled');

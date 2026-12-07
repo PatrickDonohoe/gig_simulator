@@ -22,6 +22,7 @@ const PageLayout = () => {
         position="top-center"
         autoClose={4000}
         hideProgressBar
+        closeOnClick
         toastClassName="p-0! bg-transparent! shadow-none! min-h-0"
       />
 

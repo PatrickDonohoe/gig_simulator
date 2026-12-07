@@ -32,19 +32,27 @@ export type FormValues = z.infer<typeof FormValuesSchema>;
 type SongRow = z.infer<typeof SongRowSchema>;
 
 const useSetlist = (defaultValues: FormValues) => {
-  const {
-    control,
-    register,
-    handleSubmit,
-    setValue,
-    getValues,
-    reset,
-    formState: { errors, isDirty },
-  } = useForm<FormValues>({
+  // const {
+  //   control,
+  //   register,
+  //   handleSubmit,
+  //   setValue,
+  //   getValues,
+  //   reset,
+  //   formState: { errors, isDirty },
+  // } = useForm<FormValues>({
+  //   resolver: zodResolver(FormValuesSchema),
+  //   mode: 'onChange',
+  //   defaultValues,
+  // });
+
+  const methods = useForm<FormValues>({
     resolver: zodResolver(FormValuesSchema),
     mode: 'onChange',
     defaultValues,
-  });
+  })
+
+  const { control, handleSubmit, reset } = methods;
 
   const initialMasterSongs = useLibraryStore((state) => state.librarySongs);
 
@@ -98,7 +106,7 @@ const useSetlist = (defaultValues: FormValues) => {
       const overRow = targets.find(
         (t) => t.data.dndType === 'setlist-row',
       )?.data;
-      const current = getValues('setlist');
+      const current = methods.getValues('setlist');
 
       // library song -> setlist (add), unless dropped back over the library
       if (drag.dndType === 'library-song') {
@@ -144,13 +152,9 @@ const useSetlist = (defaultValues: FormValues) => {
 
   return {
     control,
-    register,
-    setValue,
-    getValues,
+    methods,
     handleSubmit,
     reset,
-    errors,
-    isDirty,
     setlistArr: setlistFields.fields,
     sidebarSongs,
     setlistDuration,

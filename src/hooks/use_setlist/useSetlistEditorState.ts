@@ -1,5 +1,5 @@
 import useSetlist, { type FormValues } from '@/hooks/use_setlist/useSetlist';
-import type { CommonTileProps } from '@/features/create_setlist/types/CommonTileProps';
+import type { CommonTileProps } from '@/types/CommonTileProps';
 import type { SetlistProps } from '@/components/setlist/Setlist';
 import type { SongLibrarySidebarProps } from '@/features/create_setlist/components/sidebar/SongLibrarySidebar';
 import { notifySuccess } from '@/utils/Toast';
@@ -20,10 +20,6 @@ const useSetlistEditorState = (
   resetData: boolean = true,
 ) => {
   const {
-    control,
-    register,
-    setValue,
-    getValues,
     getSongData,
     sidebarSongs,
     setlistArr,
@@ -32,8 +28,7 @@ const useSetlistEditorState = (
     setlistInsert,
     setlistRemove,
     setlistDuration,
-    errors,
-    isDirty,
+    methods,
   } = useSetlist(defaultValues);
 
   const handleSubmitAndReset = handleSubmit((data) => {
@@ -45,26 +40,24 @@ const useSetlistEditorState = (
     reset(resetData ? undefined : data);
   });
 
-  const setlistSongLength: number = setlistArr.filter(item => item.kind === 'song').length
+  const setlistSongLength: number = setlistArr.filter(
+    (item) => item.kind === 'song',
+  ).length;
 
-  const commonTileProps: Pick<
-    CommonTileProps,
-    'control' | 'register' | 'setValue' | 'getValues' | 'getSongData'
-  > = {
-    control,
-    register,
-    setValue,
-    getValues,
+  const commonTileProps: Pick<CommonTileProps, 'getSongData'> = {
     getSongData,
   };
 
   const sidebar: SongLibrarySidebarProps = {
     songs: sidebarSongs,
     setlistInsert,
-    setlistLength: setlistSongLength
+    setlistLength: setlistSongLength,
   };
 
-  const setlist: SetlistProps = {
+  const setlist: Omit<
+    SetlistProps,
+    'headerActions' | 'editingTitle' | 'handleEdit'
+  > = {
     tiles: setlistArr,
     commonTileProps: {
       ...commonTileProps,
@@ -72,14 +65,13 @@ const useSetlistEditorState = (
       onRemove: setlistRemove,
     },
     setlistDuration,
-    errors,
-    isDirty,
     setlistInsert,
   };
 
   return {
     sidebar,
     setlist,
+    methods,
   };
 };
 

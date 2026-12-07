@@ -21,6 +21,13 @@ describe('edit an existing song on the create setlist page', () => {
     duration: 522,
   };
 
+  const editSong = (songId: string) => {
+    cy.get(`#tile-shell-${songId}`)
+      .find('[aria-label="Song actions"]')
+      .trigger('mouseenter');
+    cy.get(`#tile-shell-${songId}`).find('[aria-label="Edit song"]').click();
+  };
+
   it('fills the modal/form fields when the edit button on a song tile is clicked', () => {
     cy.visit('/dash/create', {
       onBeforeLoad(win) {
@@ -33,7 +40,7 @@ describe('edit an existing song on the create setlist page', () => {
 
     cy.get('[data-song-id=tile-song1]').should('be.visible');
     cy.dragTile('[data-song-id=tile-song1]', '[data-cy=setlist-fallback]');
-    cy.get('#edit-button-song1').click();
+    editSong(song1.id);
     cy.get('#song_form').should('be.visible');
     cy.getByData('input-title').should('have.value', 'song1a');
     cy.getByData('input-artists').should('have.value', 'artist1');
@@ -54,7 +61,7 @@ describe('edit an existing song on the create setlist page', () => {
     });
 
     cy.dragTile('[data-song-id=tile-song1]', '[data-cy=setlist-fallback]');
-    cy.get('#edit-button-song1').click();
+    editSong(song1.id);
     cy.get('#song_form').should('be.visible');
     cy.get('#close-modal').click();
     cy.get('#song_form').should('not.exist');
@@ -71,7 +78,7 @@ describe('edit an existing song on the create setlist page', () => {
     });
 
     cy.dragTile('[data-song-id=tile-song1]', '[data-cy=setlist-fallback]');
-    cy.get('#edit-button-song1').click();
+    editSong(song1.id);
     cy.get('#song_form').should('be.visible');
 
     cy.getByData('input-title').clear().type('song1b');

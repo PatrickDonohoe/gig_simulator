@@ -151,7 +151,7 @@ describe('useSetlist in edit mode', () => {
     // passing mockValues here, because it represents the setlistToFormValues option when creating defaultValues in SetlistEditMode.
     const { result } = renderHook(() => useSetlist(mockValues));
 
-    expect(result.current.getValues()).toMatchObject({
+    expect(result.current.methods.getValues()).toMatchObject({
       setlistId: mockSetlist.setlistId,
       setlistName: mockSetlist.setlistName,
     });

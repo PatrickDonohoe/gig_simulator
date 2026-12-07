@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Link, Outlet, useRouteLoaderData } from 'react-router';
+import { FormProvider } from 'react-hook-form';
 
 import useSetlistEditorState from '@/hooks/use_setlist/useSetlistEditorState';
 import { submitEditSetlist } from '@/features/create_setlist/services/submitFuncs';
@@ -17,7 +18,7 @@ const SetlistReviewForm = () => {
     [saved, librarySongs],
   );
 
-  const { setlist, sidebar } = useSetlistEditorState(
+  const { setlist, sidebar, methods } = useSetlistEditorState(
     (data) => submitEditSetlist({ ...data, setlistId: saved.setlistId }),
     defaultValues,
     false,
@@ -25,20 +26,22 @@ const SetlistReviewForm = () => {
 
   return (
     <div id="setlist-review-form" className="">
-      <SetlistEditor
-        sidebar={sidebar}
-        setlist={{ ...setlist, submitLabel: 'Save changes' }}
-        collapsibleLibrary
-        initialLibraryOpen={saved.setlistSongs.length === 0}
-        headerActions={
-          <Link
-            to="perform"
-            className="order-2 flex max-w-40 flex-row items-center justify-center gap-2 rounded-lg border border-border-bold bg-primary/80 p-1 font-semibold text-accent lg:text-lg @md:order-3"
-          >
-            Perform
-          </Link>
-        }
-      />
+      <FormProvider {...methods}>
+        <SetlistEditor
+          sidebar={sidebar}
+          setlist={{ ...setlist, submitLabel: 'Save changes' }}
+          collapsibleLibrary
+          initialLibraryOpen={saved.setlistSongs.length === 0}
+          headerActions={
+            <Link
+              to="perform"
+              className="flex max-w-40 flex-row items-center justify-center gap-2 rounded-lg border border-border-bold bg-primary/80 p-1 font-semibold text-accent lg:text-lg"
+            >
+              Perform
+            </Link>
+          }
+        />
+      </FormProvider>
       <Outlet /> {/* edit-song/:songId modal renders here */}
     </div>
   );

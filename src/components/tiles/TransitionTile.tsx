@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useWatch } from 'react-hook-form';
+import { useWatch, useFormContext } from 'react-hook-form';
 
 import type { TransitionTileProps } from '@/features/create_setlist/types/TileProps';
 import TileShell from '@/components/tiles/TileShell';
@@ -9,6 +9,7 @@ import Chevron from '@icons/chevron-up-svgrepo-com.svg?react';
 import Pencil from '@icons/edit-3-svgrepo-com.svg?react';
 import TrashCan from '@icons/trash-can-svgrepo-com.svg?react';
 import { durationToDisplay } from '@/utils/add_time/addTimeDurations';
+import type { FormValues } from '@/hooks/use_setlist/useSetlist';
 
 const TransitionTile = ({
   field,
@@ -21,7 +22,8 @@ const TransitionTile = ({
     index,
     rowKind: 'transition',
   });
-  const { register, getValues, setValue, control, onRemove } = commonTileProps;
+  const { register, control, getValues, setValue } = useFormContext<FormValues>()
+  const { onRemove } = commonTileProps;
 
   // Reading the live form value so the summary updates after editing
   const notes = useWatch({ control, name: `setlist.${index}.notes` });

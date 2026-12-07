@@ -3,7 +3,7 @@ import type { FieldArrayWithId, UseFieldArrayInsert } from 'react-hook-form';
 
 import SetlistSongTile from '@/components/tiles/SetlistSongTile';
 import type { FormValues } from '../../hooks/use_setlist/useSetlist';
-import type { CommonTileProps } from '../../features/create_setlist/types/CommonTileProps';
+import type { CommonTileProps } from '../../types/CommonTileProps';
 import TransitionTile from '@/components/tiles/TransitionTile';
 import AddTransition from '@/components/AddTransition';
 import { useContainerDrop } from '@/hooks/use_setlist/useDndTile';
@@ -83,7 +83,7 @@ const SetlistSongList = ({
         >
           <h2
             data-cy="fallback-title"
-            className="flex h-full items-center text-center text-lg font-semibold text-text-main max-w-68"
+            className="flex h-full max-w-68 items-center text-center text-lg font-semibold text-text-main"
           >
             Drag or select songs with the plus button to create a setlist.
           </h2>

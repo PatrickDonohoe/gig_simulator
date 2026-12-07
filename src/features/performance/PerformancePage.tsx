@@ -50,7 +50,7 @@ const PerformancePage = () => {
     <section
       data-cy="perform-view"
       aria-labelledby="perform-title"
-      className="fixed inset-0 z-50 flex flex-col bg-bg-main text-text-main md:static md:z-auto md:min-h-0 md:flex-1"
+      className="fixed inset-0 z-50 flex flex-col bg-bg-main text-text-main md:static md:z-auto md:-mr-3 md:min-h-0 md:flex-1"
     >
       <header className="flex items-center justify-between gap-4 border-b border-border-bold px-4 py-3">
         <div className="min-w-0">

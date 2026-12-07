@@ -1,18 +1,19 @@
-import { useForm } from 'react-hook-form';
+import { FormProvider, useForm } from 'react-hook-form';
 import { MemoryRouter } from 'react-router';
 
 import type { FormValues } from '@/hooks/use_setlist/useSetlist';
 import Setlist from './Setlist';
 import type { SetlistProps } from './Setlist';
 import FiltersProvider from '@/context/filters/FiltersProvider';
+import type { SongType } from '@/types/SongType';
 
 describe('<Setlist>', () => {
-  const mockDetails = {
+  const mockDetails: SongType = {
     id: 'song-123',
     title: 'Mock Song Title',
-    artist: 'Mock Artist',
-    genre: 'rock',
+    artists: 'Mock Artist',
     key: 'C',
+    mode: 'major',
     tempo: 132,
     duration: 330,
   };
@@ -44,30 +45,22 @@ describe('<Setlist>', () => {
     },
   ];
 
-  // const mockDefaults
-
   const mountSetlist = (
     tiles: SetlistProps['tiles'],
     commonOverrides: Partial<SetlistProps['commonTileProps']> = {},
     extraProps: Partial<SetlistProps> = {},
   ) => {
     const TestBed = () => {
-      const { register, setValue, getValues, control } = useForm<FormValues>({
+      // SetlistHeader and TransitionTile read the form from context, so the
+      // form's rows mirror the tiles passed in (minus the field-array ids).
+      const methods = useForm<FormValues>({
         defaultValues: {
-          setlist: [
-            {},
-            { transitionTime: { minutes: 1, seconds: 30 } },
-            {},
-            { transitionTime: { seconds: 0 } },
-          ],
+          setlistName: 'Mock Setlist',
+          setlist: tiles.map(({ id: _id, ...row }) => row),
         },
       });
 
       const commonTileProps: SetlistProps['commonTileProps'] = {
-        register,
-        setValue,
-        getValues,
-        control,
         getSongData: cy.stub().returns(mockDetails),
         onClick: cy.stub(),
         onRemove: cy.stub(),
@@ -75,18 +68,21 @@ describe('<Setlist>', () => {
       };
 
       return (
-        <FiltersProvider>
-          <Setlist
-            tiles={tiles}
-            commonTileProps={commonTileProps}
-            setlistDuration={5}
-            errors={{}}
-            isDirty
-            submitLabel="Submit"
-            setlistInsert={cy.stub() as never}
-            {...extraProps}
-          />
-        </FiltersProvider>
+        <FormProvider {...methods}>
+          <FiltersProvider>
+            <Setlist
+              tiles={tiles}
+              commonTileProps={commonTileProps}
+              setlistDuration={5}
+              headerActions={null}
+              submitLabel="Submit"
+              editingTitle
+              handleEdit={cy.stub()}
+              setlistInsert={cy.stub()}
+              {...extraProps}
+            />
+          </FiltersProvider>
+        </FormProvider>
       );
     };
 

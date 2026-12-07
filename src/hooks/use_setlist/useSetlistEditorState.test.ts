@@ -57,17 +57,20 @@ describe('useSetlistEditorState submit', () => {
   it('returns the create setlist form to blank values after a successful submission', async () => {
     const onSubmit = vi.fn();
     const blank = emptySetlistFormValues(mockSongs);
-    const { result } = renderHook(() => useSetlistEditorState(onSubmit, blank));
+    const { result } = renderHook(() => {
+      const state = useSetlistEditorState(onSubmit, blank);
+      return { ...state, isDirty: state.methods.formState.isDirty };
+    });
 
     act(() => {
-      result.current.setlist.commonTileProps.setValue(
+      result.current.methods.setValue(
         'setlistName',
         'Rager Party',
         { shouldDirty: true },
       );
       result.current.setlist.setlistInsert(0, { kind: 'song', songId: '2' });
     });
-    expect(result.current.setlist.isDirty).toBe(true);
+    expect(result.current.isDirty).toBe(true);
 
     await act(async () => {
       await result.current.setlist.commonTileProps.onClick();
@@ -79,29 +82,30 @@ describe('useSetlistEditorState submit', () => {
       setlist: [{ kind: 'song', songId: '2' }],
     });
 
-    const { getValues } = result.current.setlist.commonTileProps;
+    const { getValues } = result.current.methods;
     expect(getValues('setlistName')).toBe('');
     expect(getValues('setlist')).toEqual([]);
     expect(result.current.setlist.tiles).toHaveLength(0);
-    expect(result.current.setlist.isDirty).toBe(false);
+    expect(result.current.isDirty).toBe(false);
   });
 
   it('keeps the current values in the edit setlist form after a successful submission', async () => {
     const onSubmit = vi.fn();
     const saved = setlistToFormValues(mockSetlist, mockSongs);
-    const { result } = renderHook(() =>
-      useSetlistEditorState(onSubmit, saved, false),
-    );
+    const { result } = renderHook(() => {
+      const state = useSetlistEditorState(onSubmit, saved, false);
+      return { ...state, isDirty: state.methods.formState.isDirty };
+    });
 
     act(() => {
-      result.current.setlist.commonTileProps.setValue(
+      result.current.methods.setValue(
         'setlistName',
         'Renamed Setlist',
         { shouldDirty: true },
       );
       result.current.setlist.setlistInsert(2, { kind: 'song', songId: '2' });
     });
-    expect(result.current.setlist.isDirty).toBe(true);
+    expect(result.current.isDirty).toBe(true);
 
     await act(async () => {
       await result.current.setlist.commonTileProps.onClick();
@@ -109,7 +113,7 @@ describe('useSetlistEditorState submit', () => {
 
     expect(onSubmit).toHaveBeenCalledTimes(1);
 
-    const { getValues } = result.current.setlist.commonTileProps;
+    const { getValues } = result.current.methods;
     expect(getValues('setlistId')).toBe('sl1');
     expect(getValues('setlistName')).toBe('Renamed Setlist');
     expect(getValues('setlist')).toMatchObject([
@@ -125,6 +129,6 @@ describe('useSetlistEditorState submit', () => {
     expect(result.current.setlist.tiles).toHaveLength(3);
     // The submitted values become the new baseline, so the form is clean
     // (submit disabled) until the user edits again.
-    expect(result.current.setlist.isDirty).toBe(false);
+    expect(result.current.isDirty).toBe(false);
   });
 });
