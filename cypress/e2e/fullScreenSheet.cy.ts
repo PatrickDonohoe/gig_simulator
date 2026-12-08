@@ -1,6 +1,6 @@
 describe('FullScreenSheet', () => {
   beforeEach(() => {
-    cy.visit('/dash/library/add-song');
+    cy.visit('/dash/library/tile/add-song');
   });
 
   it('opens as a modal and locks page scroll', () => {

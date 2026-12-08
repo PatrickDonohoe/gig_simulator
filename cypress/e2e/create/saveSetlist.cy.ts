@@ -126,7 +126,7 @@ describe('adding a setlist', () => {
       .find('[data-cy^="setlist-article-"]')
       .should('have.length', 2);
 
-    cy.getByData('title').type(setlistName);
+    cy.getByData('title-edit').type(setlistName);
 
     // insert the transition rows, then fill each one's notes / minutes / seconds
     transitions.forEach(({ index, addAfter, row }) => {
@@ -194,7 +194,7 @@ describe('adding a setlist', () => {
     cy.dragTile('[data-song-id=tile-s1]', '[data-cy=setlist-fallback]'); // first drop: fallback exists
     cy.dragTile('[data-song-id=tile-s3]', '[data-cy=list]'); // second drop: fallback is gone
 
-    cy.getByData('title').type('Rager Party');
+    cy.getByData('title-edit').type('Rager Party');
 
     // insert the transition rows, then fill each one's notes / minutes / seconds
     transitions.forEach(({ index, addAfter, row }) => {
@@ -224,7 +224,8 @@ describe('adding a setlist', () => {
     );
 
     // Reset setlist form
-    cy.getByData('title').should('have.value', '');
+    cy.getByData('title-edit').should('have.value', '');
+    cy.getByData('edit-button').should('not.exist');
     cy.getByData('setlist-fallback').should('exist');
   });
 });

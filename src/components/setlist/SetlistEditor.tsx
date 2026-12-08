@@ -1,8 +1,4 @@
 import { useState } from 'react';
-import {
-  useFormContext,
-  useWatch,
-} from 'react-hook-form';
 
 import Setlist from '@/components/setlist/Setlist';
 import type { SongLibrarySidebarProps } from '@/features/create_setlist/components/sidebar/SongLibrarySidebar';
@@ -10,7 +6,6 @@ import type { SetlistProps } from '@/components/setlist/Setlist';
 import FiltersProvider from '@/context/filters/FiltersProvider';
 
 import JointSidebars from '@/layouts/components/JointSidebars';
-import type { FormValues } from '@/hooks/use_setlist/useSetlist';
 
 // Contains the song library sidebar and the setlist form. Drag and drop is
 // wired per-element with pragmatic-drag-and-drop; the single monitor lives in
@@ -21,6 +16,7 @@ export interface SetlistEditorProps {
   collapsibleLibrary?: boolean; // review: true, create: false
   initialLibraryOpen?: boolean;
   headerActions?: React.ReactNode; // e.g. a Perform link
+  toggleTitleEdit?: boolean; // review: true, create: false (always an input)
 }
 
 /**
@@ -38,6 +34,9 @@ export interface SetlistEditorProps {
  * @param headerActions Provides a slot for inserting a link to the performance
  *   mode of that setlist. This will only be provided on the review setlist
  *   page.
+ * @param toggleTitleEdit When true (review page), the setlist name is shown
+ *   as text with an edit button that swaps in an input. When false (create
+ *   page), the name is always an input and there is no edit button.
  * @returns
  */
 
@@ -47,14 +46,13 @@ const SetlistEditor = ({
   headerActions,
   collapsibleLibrary = false,
   initialLibraryOpen = true,
+  toggleTitleEdit = false,
 }: SetlistEditorProps) => {
   const [libraryOpen, setLibraryOpen] = useState(initialLibraryOpen);
 
-  const { control } = useFormContext<FormValues>();
-
-  const setlistName = useWatch({ control, name: 'setlistName' });
-
-  const [editingTitle, setEditingTitle] = useState<boolean>(!setlistName);
+  // Only used when toggleTitleEdit is on. Saved setlists always have a name
+  // (the schema requires one), so the title starts in display mode.
+  const [editingTitle, setEditingTitle] = useState(false);
   const handleEdit = () => setEditingTitle((e) => !e);
 
   // Pass the event through so handleSubmit can preventDefault; without it
@@ -78,8 +76,8 @@ const SetlistEditor = ({
           />
           <Setlist
             {...setlist}
-            editingTitle={editingTitle}
-            handleEdit={handleEdit}
+            editingTitle={toggleTitleEdit ? editingTitle : undefined}
+            handleEdit={toggleTitleEdit ? handleEdit : undefined}
             headerActions={
               <>
                 {collapsibleLibrary && (

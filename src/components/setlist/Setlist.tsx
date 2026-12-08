@@ -15,8 +15,8 @@ export interface SetlistProps extends SongListProps {
   tiles: SongListProps['tiles'];
   commonTileProps: SongListProps['commonTileProps'];
   setlistDuration: number;
-  editingTitle: boolean;
-  handleEdit: () => void;
+  editingTitle?: boolean;
+  handleEdit?: () => void;
   headerActions: React.ReactNode;
   submitLabel?: string;
 }

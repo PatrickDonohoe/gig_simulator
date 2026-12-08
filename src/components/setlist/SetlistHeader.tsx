@@ -6,8 +6,8 @@ import SetlistTotal from '@/components/SetlistTotal';
 
 interface SetlistHeaderProps {
   setlistDuration: number;
-  editingTitle: boolean;
-  handleEdit: () => void;
+  editingTitle?: boolean;
+  handleEdit?: () => void; // omit for an always-editable title (create page)
   submitLabel?: string;
   children?: React.ReactNode;
 }
@@ -23,8 +23,9 @@ const SetlistHeader = ({
   const { isDirty, errors } = useFormState();
   const setlistName = useWatch({ control, name: 'setlistName' });
 
-  
-  const editing = editingTitle || !!errors.setlistName;
+  // Without a toggle the input is always shown; with one, a validation error
+  // keeps it open so the name can't be hidden while invalid.
+  const editing = !handleEdit || editingTitle || !!errors.setlistName;
 
   return (
     <header
@@ -33,12 +34,12 @@ const SetlistHeader = ({
     >
       {/* Row 1: title + total */}
       <div className="flex items-center justify-between gap-3 text-text-main">
-          <label htmlFor="title">Setlist Name:</label>
+          <label htmlFor="setlist-title">Setlist Name:</label>
         <div className="flex min-w-0 grow max-w-48 justify-between items-center gap-2 border-2 border-border-bold p-1 pl-2 rounded-lg bg-bg-surface">
           {editing ? (
             <input
               data-cy="title-edit"
-              id='title'
+              id='setlist-title'
               autoFocus
               className="min-w-0 flex-1 rounded-xl placeholder:text-text-muted"
               placeholder="New Setlist #1"
@@ -49,15 +50,17 @@ const SetlistHeader = ({
               {setlistName}
             </h2>
           )}
-          <button
-            data-cy="edit-button"
-            type="button"
-            aria-label={editing ? 'Done editing title' : 'Edit title'}
-            onClick={handleEdit}
-            className="size-8 shrink-0 bg-menu rounded-md"
-          >
-            {editing ? '✓' : '✎'}
-          </button>
+          {handleEdit && (
+            <button
+              data-cy="edit-button"
+              type="button"
+              aria-label={editing ? 'Done editing title' : 'Edit title'}
+              onClick={handleEdit}
+              className="size-8 shrink-0 bg-menu rounded-md"
+            >
+              {editing ? '✓' : '✎'}
+            </button>
+          )}
         </div>
         <SetlistTotal seconds={setlistDuration} className="shrink-0" />
       </div>

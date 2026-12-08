@@ -116,7 +116,7 @@ describe('song form duration inputs', () => {
       );
 
   beforeEach(() => {
-    cy.visit('/dash/library/add-song/new/Sonata');
+    cy.visit('/dash/library/tile/add-song/new/Sonata');
     cy.getByData('input-title').clear().type('Sonata');
     cy.getByData('input-artists').type('Beethoven');
   });

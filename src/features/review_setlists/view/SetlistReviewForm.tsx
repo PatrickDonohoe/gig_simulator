@@ -31,6 +31,7 @@ const SetlistReviewForm = () => {
           sidebar={sidebar}
           setlist={{ ...setlist, submitLabel: 'Save changes' }}
           collapsibleLibrary
+          toggleTitleEdit
           initialLibraryOpen={saved.setlistSongs.length === 0}
           headerActions={
             <Link
