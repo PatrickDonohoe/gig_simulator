@@ -10,7 +10,7 @@ const SongAttribute = ({
   attributeId,
   attributeText,
 }: SongAttributeProps) => (
-  <div id={attributeId} className="flex items-center gap-4 p-1">
+  <div id={attributeId} className="flex items-center gap-2 p-1">
     {icon} <span className="text-text-main">{attributeText}</span>
   </div>
 );

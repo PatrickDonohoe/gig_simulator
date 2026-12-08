@@ -1,6 +1,7 @@
 import { useLibraryStore } from '@/stores/useLibraryStore';
 import LibraryEmpty from '@/features/songs_library/components/library_empty/LibraryEmpty';
 import LibraryFilled from '@/features/songs_library/components/library_filled/LibraryFilled';
+import Loading from '@/layouts/components/Loading';
 
 /**
  * @returns Searchbar and filters section followed by the empty or filled
@@ -9,13 +10,20 @@ import LibraryFilled from '@/features/songs_library/components/library_filled/Li
 
 const LibraryMainPanel = () => {
   const library = useLibraryStore((state) => state.librarySongs);
+  const status = useLibraryStore((state) => state.status);
 
   return (
     <div
       id="library-main-panel"
-      className="flex min-h-0 grow flex-col items-center gap-6"
+      className="flex grow flex-col items-center gap-6"
     >
-      {library.length > 0 ? <LibraryFilled /> : <LibraryEmpty />}
+      {status !== 'ready' ? (
+        <Loading />
+      ) : library.length > 0 ? (
+        <LibraryFilled />
+      ) : (
+        <LibraryEmpty />
+      )}
     </div>
   );
 };

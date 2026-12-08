@@ -27,6 +27,29 @@
   --color-periwinkle: #c9d7f8;
 }
 
+@theme {
+  --animate-delayed-fade: delayed-fade 150ms ease-out 200ms both;
+  --animate-loading-bar: loading-bar 1.4s ease-in-out infinite;
+
+  @keyframes delayed-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes loading-bar {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+}
+
 @layer base {
   .dark {
     --color-bg-main: #0c1318;

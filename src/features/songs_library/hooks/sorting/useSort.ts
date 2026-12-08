@@ -48,10 +48,13 @@ const useSort = () => {
   const sorted = useMemo(() => sortItems(songs), [sortItems, songs]);
 
   // Resets the sort to title, asc when changing views.
-  const resetSort = () =>
-    setSort((s) =>
-      s.key === 'title' && s.dir == 'asc' ? s : { key: 'title', dir: 'asc' },
-    );
+  const resetSort = useCallback(
+    () =>
+      setSort((s) =>
+        s.key === 'title' && s.dir == 'asc' ? s : { key: 'title', dir: 'asc' },
+      ),
+    [],
+  );
 
   return {
     sortKey: sort.key,

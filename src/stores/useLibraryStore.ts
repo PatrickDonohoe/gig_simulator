@@ -7,9 +7,12 @@ import {
   deleteSong as deleteSongFromStorage,
 } from '@/utils/songStorage';
 
+type LoadStatus = 'idle' | 'ready' | 'loading' | 'error';
+
 interface LibraryStore {
   librarySongs: SongType[];
-  getLibrary: () => void;
+  status: LoadStatus;
+  getLibrary: () => Promise<void>;
   getSong: (id: string) => SongType | undefined;
   updateSong: (song: SongType) => void;
   addSong: (song: SongType) => void;
@@ -18,12 +21,18 @@ interface LibraryStore {
 
 export const useLibraryStore = create<LibraryStore>((set, get) => ({
   librarySongs: [],
+  status: 'idle',
 
-  getLibrary: () => {
-    // If there are already songs in the library, return that list.
-    if (get().librarySongs.length > 0) return;
-    // If there aren't, get all songs.
-    set({ librarySongs: getAllSongs() });
+  getLibrary: async () => {
+    if (get().status === 'loading' || get().status === 'ready') return;
+    set({ status: 'loading' });
+    try {
+      const songs = await Promise.resolve(getAllSongs());
+      set({ librarySongs: songs, status: 'ready' });
+    } catch (error) {
+      set({ status: 'error' });
+      console.error(error);
+    }
   },
 
   getSong: (id) => get().librarySongs.find((song) => song.id === id),

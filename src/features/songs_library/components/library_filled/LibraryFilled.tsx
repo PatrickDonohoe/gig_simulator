@@ -1,11 +1,14 @@
-import { useState } from 'react';
+import { Link, useParams } from 'react-router';
+import { useEffect } from 'react';
 
+import type { LibraryView } from '@/routes/DashRoutes';
 import useSort from '@/features/songs_library/hooks/sorting/useSort';
 import LibraryListView from '@/features/songs_library/components/library_view/list_view/LibraryListView';
 import LibraryTileView from '@/features/songs_library/components/library_view/tile_view/LibraryTileView';
 import NoResults from '@/features/songs_library/components/no_results/NoResults';
 import List from '@icons/list-svgrepo-com.svg?react';
 import Tile from '@icons/tile-svgrepo-com.svg?react';
+import { paths } from '@/routes/paths';
 
 /**
  * @returns Library search/filter results or "no resutls" component if none are
@@ -15,24 +18,20 @@ import Tile from '@icons/tile-svgrepo-com.svg?react';
 const LibraryFilled = () => {
   const { sortDir, sortKey, sorted, toggleSort, resetSort } = useSort();
 
-  const [view, setView] = useState<'tile' | 'list' | null>(
-    sorted.length > 0 ? 'tile' : null,
-  );
+  const { view } = useParams<{ view: LibraryView }>();
 
-  // Resets the value of sort in useSort when the view changes.
-  const handleView = (v: typeof view) => {
-    setView(v);
+  useEffect(() => {
     resetSort();
-  };
+  }, [view, resetSort]);
 
   return (
     <div
       id="library-filled"
-      className="flex min-h-0 grow flex-col gap-4 bg-bg-main text-text-main"
+      className="flex grow flex-col gap-4 bg-bg-main text-text-main"
     >
       <div
         id="library-filled-body"
-        className="flex h-full w-full flex-col divide-border-bold border-border-bold p-4 shadow-2xl dark:shadow-gray-600"
+        className="flex w-full grow flex-col divide-border-bold border-border-bold p-4 shadow-2xl dark:shadow-gray-600"
       >
         <div
           id="body-header"
@@ -40,23 +39,27 @@ const LibraryFilled = () => {
         >
           <div
             id="view-switching-buttons"
-            className="flex justify-self-start divide-x-2 divide-border-bold rounded-md border-2 border-border-bold bg-bg-main text-text-main shadow-xl"
+            className="flex justify-self-start overflow-hidden rounded-md border-2 border-border-bold bg-bg-main text-text-main shadow-xl"
           >
-            <button
-              id="tile-button"
-              className={`px-2 ${view === 'tile' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
-              onClick={() => handleView('tile')}
+            <Link
+              id="tile-link"
+              to={`${paths.library}/tile`}
+              className={`flex items-center relative z-10 bg-bg-main px-2 ${view === 'tile' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
             >
               <Tile className="size-8" />
-            </button>
+            </Link>
 
-            <button
-              id="list-button"
-              className={`px-2 ${view === 'list' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
-              onClick={() => handleView('list')}
-            >
-              <List className="size-8" />
-            </button>
+            {/* Collapses to 0 width on mobile so the group shrinks around the
+                tile button, then expands at sm while the button slides out. */}
+            <div className="max-w-0 overflow-hidden transition-[max-width] duration-300 ease-in-out motion-reduce:transition-none sm:max-w-20">
+              <Link
+                id="list-link"
+                to={`${paths.library}/list`}
+                className={`flex invisible h-full -translate-x-full border-l-2 border-border-bold px-2 opacity-0 transition-all duration-300 ease-in-out motion-reduce:transition-none sm:visible sm:translate-x-0 sm:opacity-100 ${view === 'list' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
+              >
+                <List className="size-8" />
+              </Link>
+            </div>
           </div>
 
           <h3 className="text-center text-xl font-semibold text-shadow-lg">
@@ -64,10 +67,7 @@ const LibraryFilled = () => {
           </h3>
         </div>
 
-        <div
-          id="library-filled-view-container"
-          className="min-h-0 grow bg-accent p-4"
-        >
+        <div id="library-filled-view-container" className="grow bg-accent p-4">
           {view === 'tile' ? (
             <LibraryTileView results={sorted} />
           ) : view === 'list' ? (

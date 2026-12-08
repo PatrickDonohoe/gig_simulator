@@ -56,7 +56,7 @@ const SongTile = ({ song }: SongTileProps) => {
       >
         {/* TODO: return to change svg */}
         <SongAttribute
-          icon={<Artist className="size-8" />}
+          icon={<Artist className="size-7" />}
           attributeId="artists"
           attributeText={song.artists}
         />

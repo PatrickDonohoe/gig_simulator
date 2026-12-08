@@ -45,9 +45,9 @@ const TransitionTile = ({
               aria-expanded={open}
             >
               {open ? (
-                <Chevron className="size-6" />
+                <Chevron className="size-10 sm:size-6" />
               ) : (
-                <Pencil className="size-6" />
+                <Pencil className="size-10 sm:size-6" />
               )}
             </button>
             <button
@@ -55,7 +55,7 @@ const TransitionTile = ({
               onClick={() => onRemove(index)}
               aria-label="Remove from setlist"
             >
-              <TrashCan className="size-6" />
+              <TrashCan className="size-10 sm:size-6" />
             </button>
           </>
         }

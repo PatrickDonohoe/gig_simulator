@@ -7,11 +7,11 @@ interface TileViewProps {
 
 const LibraryTileView = ({ results }: TileViewProps) => {
   return (
-    <div id="tile-view" className="flex flex-col gap-4 overflow-y-auto">
+    <ul id="tile-view" className="flex flex-col gap-4">
       {results.map((tile) => (
         <SongTile key={tile.id} song={tile} />
       ))}
-    </div>
+    </ul>
   );
 };
 export default LibraryTileView;
