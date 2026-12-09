@@ -1,0 +1,113 @@
+import type { SongType } from '@/types/SongType';
+
+describe('all changes between list and tile views on the library page', () => {
+  const song1: SongType = {
+    id: 'song1',
+    title: 'song1a',
+    artists: 'artist1',
+    key: 'C',
+    mode: 'major',
+    tempo: 120,
+    duration: 400,
+  };
+
+  const song2: SongType = {
+    id: 'song2',
+    title: 'song2a',
+    artists: 'artist2',
+    key: 'D',
+    mode: 'minor',
+    tempo: 132,
+    duration: 522,
+  };
+
+  // Assumes default test window size of roughly lg size
+  it('navigates to the library page in tile view from the indexed address', () => {
+    cy.visit('/dash/library', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem(
+          'songs',
+          JSON.stringify({ [song1.id]: song1, [song2.id]: song2 }),
+        );
+      },
+    });
+    cy.url().should('include', 'tile');
+    cy.get('#library-page').should('be.visible');
+    cy.get('#tile-view').should('be.visible');
+  });
+
+  // Assumes default test window size of roughly lg size
+  it('navigates to the library page in list view from the view address', () => {
+    cy.visit('/dash/library/list', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem(
+          'songs',
+          JSON.stringify({ [song1.id]: song1, [song2.id]: song2 }),
+        );
+      },
+    });
+    cy.url().should('include', 'list');
+    cy.get('#list-view').should('be.visible');
+  });
+
+  it('navigates to the list view when its link is clicked from the tile view', () => {
+    cy.visit('/dash/library', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem(
+          'songs',
+          JSON.stringify({ [song1.id]: song1, [song2.id]: song2 }),
+        );
+      },
+    });
+
+    cy.get('#list-link').click();
+    cy.url().should('include', 'list');
+    cy.get('#list-view').should('be.visible');
+    cy.get('#tile-view').should('not.be.visible');
+  });
+
+  it('navigates to the tile view when its link is clicked from the list view', () => {
+    cy.visit('/dash/library/list', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem(
+          'songs',
+          JSON.stringify({ [song1.id]: song1, [song2.id]: song2 }),
+        );
+      },
+    });
+
+    cy.get('#list-view').should('be.visible');
+    cy.get('#tile-link').click();
+    cy.url().should('include', 'tile');
+    cy.get('#tile-view').should('be.visible');
+    cy.get('#list-view').should('not.exist');
+  });
+
+  it('shows the empty library message when there are no songs in the library', () => {
+    cy.visit('/dash/library');
+    cy.get('#library-empty').should('be.visible');
+    cy.get('#library-filled').should('not.exist');
+  });
+
+  context('mobile', () => {
+    beforeEach(() => cy.viewport('iphone-x'));
+    it('hides the list view', () => {
+      cy.visit('/dash/library/list', {
+        onBeforeLoad(win) {
+          win.localStorage.setItem(
+            'songs',
+            JSON.stringify({ [song1.id]: song1, [song2.id]: song2 }),
+          );
+        },
+      });
+      cy.get('#list-view').should('not.exist');
+      cy.get('#list-link').should('not.be.visible');
+    });
+
+    it('shows the empty library message when there are no songs in the library', () => {
+      cy.visit('/dash/library');
+      cy.get('#library-empty').should('be.visible');
+      cy.get('#library-filled').should('not.exist');
+    });
+  });
+});
