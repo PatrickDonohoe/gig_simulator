@@ -2,7 +2,7 @@ import Vite from '@icons/vite-svgrepo-com.svg?react';
 import Tailwind from '@icons/tailwind-svgrepo-com.svg?react';
 import ReactRouter from '@icons/react-router-svgrepo-com.svg?react';
 import ReactHookForm from '@icons/react-hook-form-logo-only.svg?react';
-import Zod from '@icons/Zod-Logo-Colored.png';
+import Zod from '@icons/zod-logo.svg?react';
 
 type Tech = { id: string; name: string; icon: React.ReactNode };
 
@@ -11,7 +11,7 @@ const technologies: Tech[] = [
   { id: 'tailwind', name: 'Tailwind CSS', icon: <Tailwind /> },
   { id: 'react-router', name: 'React Router', icon: <ReactRouter /> },
   { id: 'react-hook-form', name: 'React Hook Form', icon: <ReactHookForm /> },
-  { id: 'zod', name: 'Zod', icon: <img src={Zod} alt="zod library logo" /> },
+  { id: 'zod', name: 'Zod', icon: <Zod /> },
 ];
 
 const TechStack = () => {

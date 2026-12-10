@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1309 1075" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2">
+  <path d="M258.188,0.987c-51.217,0 -96.967,32.03 -114.488,80.159l-132.717,364.517c-17.279,47.47 -3.479,100.679 34.7,133.762l536.4,464.825c46.192,40.029 114.892,39.638 160.625,-0.912l520.988,-461.934c37.296,-33.071 50.687,-85.525 33.808,-132.425l-132.241,-367.412c-17.4,-48.346 -63.259,-80.58 -114.638,-80.58l-792.438,0.001Z" fill="url(#zod-bg)" fill-rule="nonzero"/>
+  <path d="M302.446,646.246l202.858,176.987l617.229,-391.504c26.467,-17.8 37.442,-51.312 26.642,-81.325l-64.617,-179.533l-782.112,475.375Z" fill="url(#zod-diag)" fill-rule="nonzero"/>
+  <path d="M1081.94,163.608l65.675,182.463l-987.525,-0l66.537,-182.75c11.892,-32.658 42.821,-54.488 77.575,-54.754l698.796,-0c35.329,-0.267 66.979,21.8 78.942,55.041" fill="#fff"/>
+  <path d="M302.446,646.246l311.121,271.446c24.787,21.625 61.779,21.483 86.4,-0.334l305.912,-271.112l-703.433,-0Z" fill="url(#zod-base)" fill-rule="nonzero"/>
+  <defs>
+    <linearGradient id="zod-bg" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0,-1073.35,1073.35,0,654.163,1074.34)">
+      <stop offset="0" stop-color="#3a6aff"/>
+      <stop offset="1" stop-color="#45a9ff"/>
+    </linearGradient>
+    <linearGradient id="zod-diag" x1="0" y1="171" x2="0" y2="823" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="zod-base" x1="302" y1="0" x2="1006" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.494" stop-color="#fff"/>
+      <stop offset="0.707" stop-color="#fff" stop-opacity="0.62"/>
+      <stop offset="0.849" stop-color="#fff" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+</svg>
