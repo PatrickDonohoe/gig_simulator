@@ -11,7 +11,7 @@ const LPLink = ({ id, address, text }: LPLinkProps) => {
     <Link
       id={id}
       to={address}
-      className="rounded-md bg-menu px-2 py-1 font-semibold hover:bg-accent w-full h-full text-sm sm:text-base inline-block align-middle text-center transition duration-200 ease-in-out"
+      className="inline-block h-full w-full rounded-md bg-menu px-2 py-1 text-center align-middle text-sm font-semibold transition duration-200 ease-in-out hover:bg-accent sm:text-base"
     >
       {text}
     </Link>

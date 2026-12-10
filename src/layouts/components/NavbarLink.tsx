@@ -11,16 +11,14 @@ const NavbarLink = ({ address, label, icon }: NavLinkProps) => {
     <NavLink
       to={address}
       className={({ isActive }) =>
-        `${isActive ? 'bg-primary text-bg-main border-primary hover:text-text-main' : 'bg-bg-main text-text-main  border-dashed border-text-main'} flex items-center gap-1 px-1 sm:px-2 hover:bg-border-subtle lg:px-4 border h-11 md:max-w-24 lg:max-w-36`
+        `${isActive ? 'border-primary bg-primary text-bg-main hover:text-text-main' : 'border-dashed border-text-main bg-bg-main text-text-main'} flex h-11 items-center gap-1 border px-1 hover:bg-border-subtle sm:px-2 md:max-w-24 lg:max-w-36 lg:px-4`
       }
     >
       <div className="flex size-8 items-center justify-center [&>svg]:size-full">
         {icon}
       </div>
 
-      <span className="hidden text-sm md:inline ">
-        {label}
-      </span>
+      <span className="hidden text-sm md:inline">{label}</span>
     </NavLink>
   );
 };

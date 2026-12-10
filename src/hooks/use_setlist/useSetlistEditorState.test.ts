@@ -63,11 +63,9 @@ describe('useSetlistEditorState submit', () => {
     });
 
     act(() => {
-      result.current.methods.setValue(
-        'setlistName',
-        'Rager Party',
-        { shouldDirty: true },
-      );
+      result.current.methods.setValue('setlistName', 'Rager Party', {
+        shouldDirty: true,
+      });
       result.current.setlist.setlistInsert(0, { kind: 'song', songId: '2' });
     });
     expect(result.current.isDirty).toBe(true);
@@ -98,11 +96,9 @@ describe('useSetlistEditorState submit', () => {
     });
 
     act(() => {
-      result.current.methods.setValue(
-        'setlistName',
-        'Renamed Setlist',
-        { shouldDirty: true },
-      );
+      result.current.methods.setValue('setlistName', 'Renamed Setlist', {
+        shouldDirty: true,
+      });
       result.current.setlist.setlistInsert(2, { kind: 'song', songId: '2' });
     });
     expect(result.current.isDirty).toBe(true);

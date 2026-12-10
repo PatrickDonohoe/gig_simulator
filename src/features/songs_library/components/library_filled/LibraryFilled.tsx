@@ -44,7 +44,7 @@ const LibraryFilled = () => {
             <Link
               id="tile-link"
               to={`${paths.library}/tile`}
-              className={`flex items-center relative z-10 bg-bg-main px-2 ${view === 'tile' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
+              className={`relative z-10 flex items-center bg-bg-main px-2 ${view === 'tile' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
             >
               <Tile className="size-8" />
             </Link>
@@ -55,7 +55,7 @@ const LibraryFilled = () => {
               <Link
                 id="list-link"
                 to={`${paths.library}/list`}
-                className={`flex invisible h-full -translate-x-full border-l-2 border-border-bold px-2 opacity-0 transition-all duration-300 ease-in-out motion-reduce:transition-none sm:visible sm:translate-x-0 sm:opacity-100 ${view === 'list' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
+                className={`invisible flex h-full -translate-x-full border-l-2 border-border-bold px-2 opacity-0 transition-all duration-300 ease-in-out motion-reduce:transition-none sm:visible sm:translate-x-0 sm:opacity-100 ${view === 'list' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
               >
                 <List className="size-8" />
               </Link>

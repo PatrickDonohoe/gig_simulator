@@ -22,7 +22,8 @@ const TransitionTile = ({
     index,
     rowKind: 'transition',
   });
-  const { register, control, getValues, setValue } = useFormContext<FormValues>()
+  const { register, control, getValues, setValue } =
+    useFormContext<FormValues>();
   const { onRemove } = commonTileProps;
 
   // Reading the live form value so the summary updates after editing

@@ -31,7 +31,6 @@ const Setlist = ({
   headerActions,
   submitLabel,
 }: SetlistProps) => {
-
   return (
     <section
       id="setlist"

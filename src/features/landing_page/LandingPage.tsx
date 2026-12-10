@@ -8,12 +8,15 @@ const LandingPage = () => {
   return (
     <div
       id="landing-page"
-      className="flex min-h-0 flex-1 flex-col items-center divide-y-2 divide-text-main bg-bg-main pb-4 text-text-main *:px-6 *:py-4 w-full"
+      className="flex min-h-0 w-full flex-1 flex-col items-center divide-y-2 divide-text-main bg-bg-main pb-4 text-text-main *:px-6 *:py-4"
     >
-      <header className="flex flex-col sm:flex-row justify-between w-full items-center pb-4 px-6 gap-2 sm:gap-0">
+      <header className="flex w-full flex-col items-center justify-between gap-2 px-6 pb-4 sm:flex-row sm:gap-0">
         <Branding />
 
-        <div id="link-container" className="flex flex-row sm:flex-col gap-2 sm:gap-4 w-full sm:max-w-sm">
+        <div
+          id="link-container"
+          className="flex w-full flex-row gap-2 sm:max-w-sm sm:flex-col sm:gap-4"
+        >
           {/* TODO: create temp admin login with pre-filled data */}
           <LPLink id="to-dash" address="dash" text="Try as Guest" />
 

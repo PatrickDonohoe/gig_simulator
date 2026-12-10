@@ -21,7 +21,7 @@ import { useSetlistRowTile } from '@/hooks/use_setlist/useDndTile';
 import SongDetails from '@/components/tiles/SongDetails';
 import type { FormValues } from '@/hooks/use_setlist/useSetlist';
 
-const iconStyling = "size-11 text-text-main hover:text-text-muted sm:size-6";
+const iconStyling = 'size-11 text-text-main hover:text-text-muted sm:size-6';
 
 const SetlistSongTile = ({
   field,
@@ -41,7 +41,7 @@ const SetlistSongTile = ({
     placement: 'left',
   });
 
-  const { control } = useFormContext<FormValues>()
+  const { control } = useFormContext<FormValues>();
   const rowCount = useWatch({ control, name: 'setlist' }).length;
 
   // safePolygon keeps the menu open while the pointer moves from the button onto it
@@ -106,23 +106,29 @@ const SetlistSongTile = ({
                   style={floatingStyles}
                   className="overflow-hidden"
                 >
-                  <div style={styles} className="flex items-center gap-2 bg-menu">
-                    <button 
+                  <div
+                    style={styles}
+                    className="flex items-center gap-2 bg-menu"
+                  >
+                    <button
                       type="button"
                       onClick={() => onMove(index, index - 1)}
-                      aria-label='Move up'
+                      aria-label="Move up"
                       disabled={index === 0}
                     >
                       <Chevron aria-hidden className={iconStyling} />
                     </button>
-                    
-                    <button 
+
+                    <button
                       type="button"
                       onClick={() => onMove(index, index + 1)}
-                      aria-label='Move down'
+                      aria-label="Move down"
                       disabled={index + 1 === rowCount}
                     >
-                      <Chevron aria-hidden className={`${iconStyling} rotate-180`} />
+                      <Chevron
+                        aria-hidden
+                        className={`${iconStyling} rotate-180`}
+                      />
                     </button>
 
                     <Link

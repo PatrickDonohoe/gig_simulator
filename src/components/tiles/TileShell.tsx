@@ -25,7 +25,7 @@ const TileShell = ({
       {dragRef && <DropEdge edge={closestEdge} />}
       <section
         ref={dragRef}
-        className={`rounded-xl flex flex-col gap-2 border-2 border-border-bold p-2 text-text-main ${dragRef ? 'cursor-grab' : ''} ${dragging ? 'opacity-40' : ''}`}
+        className={`flex flex-col gap-2 rounded-xl border-2 border-border-bold p-2 text-text-main ${dragRef ? 'cursor-grab' : ''} ${dragging ? 'opacity-40' : ''}`}
       >
         <header className="grid grid-cols-3 items-center">
           <h1 className="col-start-2 justify-self-center font-semibold">

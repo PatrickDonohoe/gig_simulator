@@ -44,7 +44,7 @@ const SidebarHeader = ({
   isOpen,
   toggleOpen,
   variant = 'panel',
-}: SidebarHeaderProps) => {  
+}: SidebarHeaderProps) => {
   const styles = variantStyles[variant];
 
   return (

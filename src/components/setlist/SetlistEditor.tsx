@@ -34,9 +34,9 @@ export interface SetlistEditorProps {
  * @param headerActions Provides a slot for inserting a link to the performance
  *   mode of that setlist. This will only be provided on the review setlist
  *   page.
- * @param toggleTitleEdit When true (review page), the setlist name is shown
- *   as text with an edit button that swaps in an input. When false (create
- *   page), the name is always an input and there is no edit button.
+ * @param toggleTitleEdit When true (review page), the setlist name is shown as
+ *   text with an edit button that swaps in an input. When false (create page),
+ *   the name is always an input and there is no edit button.
  * @returns
  */
 
@@ -63,39 +63,39 @@ const SetlistEditor = ({
   };
 
   return (
-      <form
-        data-cy="setlist-form"
-        onSubmit={submitEdit}
-        className="flex w-full grow flex-col sm:grow-0 sm:flex-row"
-      >
-        <FiltersProvider>
-          <JointSidebars
-            sidebar={sidebar}
-            collapsibleLibrary={collapsibleLibrary}
-            libraryOpen={libraryOpen}
-          />
-          <Setlist
-            {...setlist}
-            editingTitle={toggleTitleEdit ? editingTitle : undefined}
-            handleEdit={toggleTitleEdit ? handleEdit : undefined}
-            headerActions={
-              <>
-                {collapsibleLibrary && (
-                  // If the button is on a page with a collapsibleLibrary (review setlist page), it will be visible.
-                  <button
-                    type="button"
-                    className="flex max-w-40 flex-row items-center justify-center gap-2 rounded-lg border border-border-bold bg-primary/80 p-1 font-semibold text-accent lg:text-lg"
-                    onClick={() => setLibraryOpen((o) => !o)}
-                  >
-                    {libraryOpen ? 'Hide library' : 'Add songs'}
-                  </button>
-                )}
-                {headerActions}
-              </>
-            }
-          />
-        </FiltersProvider>
-      </form>
+    <form
+      data-cy="setlist-form"
+      onSubmit={submitEdit}
+      className="flex w-full grow flex-col sm:grow-0 sm:flex-row"
+    >
+      <FiltersProvider>
+        <JointSidebars
+          sidebar={sidebar}
+          collapsibleLibrary={collapsibleLibrary}
+          libraryOpen={libraryOpen}
+        />
+        <Setlist
+          {...setlist}
+          editingTitle={toggleTitleEdit ? editingTitle : undefined}
+          handleEdit={toggleTitleEdit ? handleEdit : undefined}
+          headerActions={
+            <>
+              {collapsibleLibrary && (
+                // If the button is on a page with a collapsibleLibrary (review setlist page), it will be visible.
+                <button
+                  type="button"
+                  className="flex max-w-40 flex-row items-center justify-center gap-2 rounded-lg border border-border-bold bg-primary/80 p-1 font-semibold text-accent lg:text-lg"
+                  onClick={() => setLibraryOpen((o) => !o)}
+                >
+                  {libraryOpen ? 'Hide library' : 'Add songs'}
+                </button>
+              )}
+              {headerActions}
+            </>
+          }
+        />
+      </FiltersProvider>
+    </form>
   );
 };
 export default SetlistEditor;

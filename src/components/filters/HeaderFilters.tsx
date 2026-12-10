@@ -15,18 +15,18 @@ const HeaderFilters = () => {
   const toggleOpen = () => setIsOpen((prev) => !prev);
 
   return (
-    <section id='header-filters' className="flex flex-row flex-wrap items-center justify-center gap-1 space-x-2 px-2 pb-4">
+    <section
+      id="header-filters"
+      className="flex flex-row flex-wrap items-center justify-center gap-1 space-x-2 px-2 pb-4"
+    >
       <div className="flex items-center gap-1">
         <h2 className="text-center text-lg font-semibold text-text-main">
           Filters:
         </h2>
 
-        <ChevronToggle 
-          isOpen={isOpen}
-          toggleOpen={toggleOpen}
-        />
+        <ChevronToggle isOpen={isOpen} toggleOpen={toggleOpen} />
       </div>
-      
+
       <div
         data-cy="filters"
         className={`${isOpen ? 'flex' : 'hidden'} flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-lg border-2 border-border-bold p-2`}

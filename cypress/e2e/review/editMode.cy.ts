@@ -234,7 +234,7 @@ describe('edit a saved setlist', () => {
       cy.location('pathname').should('eq', reviewPath);
       setlistRows().should('have.length', 4);
       cy.getByData('submit').should('be.disabled');
-      cy.getByData('title').should('have.text', newName)
+      cy.getByData('title').should('have.text', newName);
     });
 
     it('saves edited transition notes and times', () => {

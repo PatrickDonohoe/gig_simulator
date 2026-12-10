@@ -32,12 +32,11 @@ export type FormValues = z.infer<typeof FormValuesSchema>;
 type SongRow = z.infer<typeof SongRowSchema>;
 
 const useSetlist = (defaultValues: FormValues) => {
-
   const methods = useForm<FormValues>({
     resolver: zodResolver(FormValuesSchema),
     mode: 'onChange',
     defaultValues,
-  })
+  });
 
   const { control, handleSubmit, reset } = methods;
 

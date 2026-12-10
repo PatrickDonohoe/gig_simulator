@@ -13,10 +13,10 @@ const ThemeToggle = () => {
   return (
     <button
       data-cy="button"
-      type='button'
-      role='switch'
+      type="button"
+      role="switch"
       aria-checked={isDark}
-      aria-label='Dark mode'
+      aria-label="Dark mode"
       className="group w-20 flex-none rounded-full border-2 border-border-bold bg-bg-surface p-1 text-text-muted hover:border-accent hover:bg-bg-main hover:text-text-main focus-visible:outline-2 focus-visible:outline-accent"
       onClick={() => handleTheme(isDark ? 'light' : 'dark')}
     >

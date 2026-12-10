@@ -3,7 +3,10 @@ import SetlistEmpty from '@/features/review_setlists/SetlistEmpty';
 
 const ReviewSetlistsIndex = () => {
   return (
-    <div id="setlists-index" className="flex flex-col grow sm:grow-0 sm:flex-row w-full">
+    <div
+      id="setlists-index"
+      className="flex w-full grow flex-col sm:grow-0 sm:flex-row"
+    >
       <SetlistsSidebar />
       <SetlistEmpty />
     </div>

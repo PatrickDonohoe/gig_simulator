@@ -9,7 +9,7 @@ const SetlistsSidebar = () => {
   // TODO: get array of setlists
   const { sidebarSetlists } = useReview();
 
-  const toggleOpen = () => setIsOpen(prev => !prev)
+  const toggleOpen = () => setIsOpen((prev) => !prev);
 
   const setlistHeader = {
     header: 'Setlists',
@@ -31,7 +31,7 @@ const SetlistsSidebar = () => {
       <nav
         data-cy="setlists-list"
         aria-label="Saved setlists"
-        className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto py-2 pr-2 bg-menu"
+        className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto bg-menu py-2 pr-2"
       >
         {sidebarSetlists.map((set) => (
           <SavedSetlistTile key={set.setlistId} set={set} />

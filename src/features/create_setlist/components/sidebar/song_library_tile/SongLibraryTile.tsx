@@ -93,7 +93,7 @@ const SongLibraryTile = ({
         <PlusSign
           aria-hidden="true"
           focusable="false"
-          className="hover:text-text-muted size-11"
+          className="size-11 hover:text-text-muted"
         />
       </button>
 

@@ -24,19 +24,19 @@ const MoveTileForm = ({
       id={`move-tile-${songId}`}
       role="group"
       aria-labelledby={`${selectId}-label`}
-      className="text-text-main px-2 py-1 border-2 border-border-bold rounded-md"
+      className="rounded-md border-2 border-border-bold px-2 py-1 text-text-main"
     >
       <label id={`${selectId}-label`} htmlFor={selectId}>
         Choose a position for this song.
       </label>
 
-      <div className="pt-1 flex justify-between">
+      <div className="flex justify-between pt-1">
         <select
           name="positions"
           id={selectId}
           value={position}
           onChange={(e) => setPosition(Number(e.target.value))}
-          className='bg-bg-surface w-28 hover:cursor-pointer py-1'
+          className="w-28 bg-bg-surface py-1 hover:cursor-pointer"
         >
           {options.map((o) => (
             <option key={o} value={o}>
@@ -46,7 +46,7 @@ const MoveTileForm = ({
         </select>
         <button
           type="button"
-          className="p-1 border border-border-bold rounded-md bg-bg-main hover:text-accent"
+          className="rounded-md border border-border-bold bg-bg-main p-1 hover:text-accent"
           onClick={() => {
             setlistInsert(position - 1, { kind: 'song', songId: songId });
             onDone();

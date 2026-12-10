@@ -28,9 +28,9 @@ const TechStack = () => {
             key={id}
             aria-label={name}
             aria-describedby={id}
-            className="relative size-12 group hover:bg-gray-500"
+            className="group relative size-12 hover:bg-gray-500"
           >
-            <span className='*:size-full *:object-contain'>{icon}</span>
+            <span className="*:size-full *:object-contain">{icon}</span>
             <div
               id={id}
               role="tooltip"

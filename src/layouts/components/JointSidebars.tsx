@@ -14,7 +14,7 @@ const JointSidebars = ({
   libraryOpen,
 }: JointSidebarsProps) => {
   return (
-    <div id='joint-sidebars' className='flex flex-col sm:flex-row'>
+    <div id="joint-sidebars" className="flex flex-col sm:flex-row">
       {/* If the setlist sidebar is on a page with a collapsible sidebar (review setlist page), display it. */}
       {collapsibleLibrary && <SetlistsSidebar />}
 

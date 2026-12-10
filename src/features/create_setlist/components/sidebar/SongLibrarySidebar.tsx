@@ -27,7 +27,7 @@ const SongLibrarySidebar = ({
   setlistLength,
 }: SongLibrarySidebarProps) => {
   const [isOpen, setIsOpen] = useState<boolean>(true);
-  
+
   const toggleOpen = () => setIsOpen((prev) => !prev);
 
   const { ref, isOver } = useContainerDrop(
@@ -50,8 +50,8 @@ const SongLibrarySidebar = ({
    */
 
   /**
-   * sm or larger library wrapper must be visible.
-   * mobile should follow open/closed state
+   * Sm or larger library wrapper must be visible. mobile should follow
+   * open/closed state
    */
 
   return (
@@ -59,7 +59,7 @@ const SongLibrarySidebar = ({
       <div
         data-cy="library_wrapper"
         ref={ref}
-        className={`flex flex-wrap min-h-0 grow sm:flex-col items-center gap-2 sm:overflow-y-auto p-4 ${isOver ? 'bg-accent' : 'bg-menu'} ${isOpen ? '' : 'hidden'}`}
+        className={`flex min-h-0 grow flex-wrap items-center gap-2 p-4 sm:flex-col sm:overflow-y-auto ${isOver ? 'bg-accent' : 'bg-menu'} ${isOpen ? '' : 'hidden'}`}
       >
         {songs.length > 0 ? (
           songs.map((song) => (

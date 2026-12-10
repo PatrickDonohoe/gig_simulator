@@ -20,7 +20,9 @@ const RouteErrorBoundary = () => {
           {error.status} {error.statusText}
         </h1>
         <p>{error.data}</p>
-        <button type="button" onClick={goBack}>Go back</button>
+        <button type="button" onClick={goBack}>
+          Go back
+        </button>
         <Link to="/">Return Home</Link>
       </div>
     );
@@ -31,7 +33,9 @@ const RouteErrorBoundary = () => {
         <p>{error.message}</p>
         <p>The stack trace is:</p>
         <pre>{error.stack}</pre>
-        <button type="button" onClick={goBack}>Go back</button>
+        <button type="button" onClick={goBack}>
+          Go back
+        </button>
         <Link to="/">Return Home</Link>
       </div>
     );
@@ -39,7 +43,9 @@ const RouteErrorBoundary = () => {
     return (
       <div>
         <h1>Unknown Error</h1>
-        <button type="button" onClick={goBack}>Go back</button>
+        <button type="button" onClick={goBack}>
+          Go back
+        </button>
         <Link to="/">Return Home</Link>
       </div>
     );

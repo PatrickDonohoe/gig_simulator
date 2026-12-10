@@ -34,19 +34,19 @@ const SetlistHeader = ({
     >
       {/* Row 1: title + total */}
       <div className="flex items-center justify-between gap-3 text-text-main">
-          <label htmlFor="setlist-title">Setlist Name:</label>
-        <div className="flex min-w-0 grow max-w-48 justify-between items-center gap-2 border-2 border-border-bold p-1 pl-2 rounded-lg bg-bg-surface">
+        <label htmlFor="setlist-title">Setlist Name:</label>
+        <div className="flex max-w-48 min-w-0 grow items-center justify-between gap-2 rounded-lg border-2 border-border-bold bg-bg-surface p-1 pl-2">
           {editing ? (
             <input
               data-cy="title-edit"
-              id='setlist-title'
+              id="setlist-title"
               autoFocus
               className="min-w-0 flex-1 rounded-xl placeholder:text-text-muted"
               placeholder="New Setlist #1"
               {...register('setlistName')}
             />
           ) : (
-            <h2 data-cy="title" className="truncate min-w-0 font-semibold">
+            <h2 data-cy="title" className="min-w-0 truncate font-semibold">
               {setlistName}
             </h2>
           )}
@@ -56,7 +56,7 @@ const SetlistHeader = ({
               type="button"
               aria-label={editing ? 'Done editing title' : 'Edit title'}
               onClick={handleEdit}
-              className="size-8 shrink-0 bg-menu rounded-md"
+              className="size-8 shrink-0 rounded-md bg-menu"
             >
               {editing ? '✓' : '✎'}
             </button>
