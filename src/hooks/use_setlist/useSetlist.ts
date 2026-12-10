@@ -32,19 +32,6 @@ export type FormValues = z.infer<typeof FormValuesSchema>;
 type SongRow = z.infer<typeof SongRowSchema>;
 
 const useSetlist = (defaultValues: FormValues) => {
-  // const {
-  //   control,
-  //   register,
-  //   handleSubmit,
-  //   setValue,
-  //   getValues,
-  //   reset,
-  //   formState: { errors, isDirty },
-  // } = useForm<FormValues>({
-  //   resolver: zodResolver(FormValuesSchema),
-  //   mode: 'onChange',
-  //   defaultValues,
-  // });
 
   const methods = useForm<FormValues>({
     resolver: zodResolver(FormValuesSchema),
@@ -159,6 +146,7 @@ const useSetlist = (defaultValues: FormValues) => {
     sidebarSongs,
     setlistDuration,
     setlistInsert: setlistFields.insert,
+    setlistMove: setlistFields.move,
     setlistRemove: setlistFields.remove,
     getSongData,
   };

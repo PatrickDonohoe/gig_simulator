@@ -63,6 +63,7 @@ describe('<Setlist>', () => {
       const commonTileProps: SetlistProps['commonTileProps'] = {
         getSongData: cy.stub().returns(mockDetails),
         onClick: cy.stub(),
+        onMove: cy.stub(),
         onRemove: cy.stub(),
         ...commonOverrides,
       };

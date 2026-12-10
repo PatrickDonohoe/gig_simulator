@@ -14,7 +14,7 @@ export interface TileProps {
 
 export interface SongTileProps {
   field: SongField;
-  commonTileProps: Pick<CommonTileProps, 'getSongData' | 'onRemove'>;
+  commonTileProps: Pick<CommonTileProps, 'getSongData' | 'onMove' | 'onRemove'>;
   index: number;
   editable?: boolean;
 }

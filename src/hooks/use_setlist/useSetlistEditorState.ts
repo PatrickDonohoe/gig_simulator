@@ -26,6 +26,7 @@ const useSetlistEditorState = (
     handleSubmit,
     reset,
     setlistInsert,
+    setlistMove,
     setlistRemove,
     setlistDuration,
     methods,
@@ -62,6 +63,7 @@ const useSetlistEditorState = (
     commonTileProps: {
       ...commonTileProps,
       onClick: handleSubmitAndReset,
+      onMove: setlistMove,
       onRemove: setlistRemove,
     },
     setlistDuration,
