@@ -33,7 +33,7 @@ const HeaderFilters = () => {
 
       <div
         data-cy="filters"
-        className={`${isOpen ? 'flex' : 'hidden'} flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-lg border-2 border-border-bold p-2`}
+        className={`${isOpen ? 'flex' : 'hidden sm:flex'} flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-lg border-2 border-border-bold p-2`}
       >
         {filters.map((f) => (
           <Filter

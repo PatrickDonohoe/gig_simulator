@@ -70,7 +70,7 @@ const SongLibraryTile = ({
       ref={ref}
       data-cy="tile"
       data-song-id={`tile-${song.id}`}
-      className={`flex max-h-18 max-w-60 min-w-40 cursor-grab items-center justify-between gap-2 overflow-hidden rounded-xl border border-border-bold bg-bg-main p-2 text-text-main sm:w-full ${dragging ? 'opacity-40' : ''}`}
+      className={`flex max-h-18 max-w-60 min-w-40 shrink-0 cursor-grab items-center justify-between gap-2 overflow-hidden rounded-xl border border-border-bold bg-bg-main p-2 text-text-main sm:w-full ${dragging ? 'opacity-40' : ''}`}
     >
       {/* <div className="flex flex-wrap"> */}
       <div className="grid">
