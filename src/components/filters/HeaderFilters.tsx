@@ -24,7 +24,11 @@ const HeaderFilters = () => {
           Filters:
         </h2>
 
-        <ChevronToggle isOpen={isOpen} toggleOpen={toggleOpen} />
+        <ChevronToggle
+          isOpen={isOpen}
+          toggleOpen={toggleOpen}
+          label="Filters"
+        />
       </div>
 
       <div
