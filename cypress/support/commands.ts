@@ -79,6 +79,36 @@ Cypress.Commands.add(
     });
   },
 );
+
+// Presses Enter as a real, trusted key event through the Chrome DevTools
+// Protocol, so the browser activates a focused <button> natively (a bubbling
+// click that React's onClick sees). Neither built-in works on React buttons:
+// - cy.press(ENTER) sends no `text`, and Chrome only activates a button from
+//   the '\r' character, so no click happens.
+// - cy.type('{enter}') dispatches its own click that doesn't bubble, so it
+//   never reaches React's root listener.
+// Chromium browsers only.
+Cypress.Commands.add('pressEnter', () => {
+  if (!Cypress.isBrowser({ family: 'chromium' })) {
+    throw new Error('cy.pressEnter() needs a Chromium browser (uses CDP).');
+  }
+
+  const key = {
+    key: 'Enter',
+    code: 'Enter',
+    windowsVirtualKeyCode: 13,
+    nativeVirtualKeyCode: 13,
+  };
+  const dispatch = (params: Record<string, unknown>) =>
+    Cypress.automation('remote:debugger:protocol', {
+      command: 'Input.dispatchKeyEvent',
+      params,
+    });
+
+  cy.then(() =>
+    dispatch({ type: 'keyDown', text: '\r', unmodifiedText: '\r', ...key }),
+  ).then(() => dispatch({ type: 'keyUp', ...key }));
+});
 // ***********************************************
 // This example commands.ts shows you how to
 // create various custom commands and overwrite
@@ -124,6 +154,16 @@ declare global {
        *   cy.dragTile('#sidebar_tile_0', '[data-cy=setlist-fallback]');
        */
       dragTile(sourceSelector: string, targetSelector: string): Chainable<void>;
+
+      /**
+       * Presses Enter on the focused element as a real key event, so native
+       * button activation fires a click React can see. Chromium only.
+       *
+       * @example
+       *   cy.press(Cypress.Keyboard.Keys.TAB);
+       *   cy.pressEnter();
+       */
+      pressEnter(): Chainable<void>;
     }
   }
 }

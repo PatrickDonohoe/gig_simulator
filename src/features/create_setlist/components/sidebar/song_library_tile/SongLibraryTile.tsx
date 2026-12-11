@@ -4,11 +4,13 @@ import {
   useClick,
   useInteractions,
   useDismiss,
+  useRole,
   FloatingPortal,
   autoUpdate,
   offset,
   flip,
   shift,
+  FloatingFocusManager,
 } from '@floating-ui/react';
 
 import type { SongType } from '@/types/SongType';
@@ -50,6 +52,8 @@ const SongLibraryTile = ({
     whileElementsMounted: autoUpdate,
   });
 
+  const role = useRole(context, { role: 'dialog' });
+
   const dismiss = useDismiss(context);
 
   const click = useClick(context);
@@ -57,6 +61,7 @@ const SongLibraryTile = ({
   const { getReferenceProps, getFloatingProps } = useInteractions([
     click,
     dismiss,
+    role,
   ]);
 
   const songLength: DurationInput = timeBreakdown(song.duration ?? 0);
@@ -85,8 +90,9 @@ const SongLibraryTile = ({
 
       {/* Add song to setlist or display setlist menu with options for where to insert the song. */}
       <button
-        aria-label="Add to setlist"
+        aria-label={`Add ${song.title} to setlist`}
         className="w-11"
+        type='button'
         ref={setReference}
         {...getReferenceProps()}
       >
@@ -100,19 +106,21 @@ const SongLibraryTile = ({
       {/* Menu portal for song placement options */}
       {isMenuOpen && (
         <FloatingPortal>
-          <div
-            className="z-10 bg-menu"
-            ref={setFloating}
-            {...getFloatingProps()}
-            style={floatingStyles}
-          >
-            <MoveTileForm
-              songId={song.id}
-              options={options}
-              setlistInsert={setlistInsert}
-              onDone={() => setIsMenuOpen(false)}
-            />
-          </div>
+          <FloatingFocusManager context={context}>
+            <div
+              className="z-10 bg-menu"
+              ref={setFloating}
+              {...getFloatingProps()}
+              style={floatingStyles}
+            >
+              <MoveTileForm
+                songId={song.id}
+                options={options}
+                setlistInsert={setlistInsert}
+                onDone={() => setIsMenuOpen(false)}
+              />
+            </div>
+          </FloatingFocusManager>
         </FloatingPortal>
       )}
     </article>
