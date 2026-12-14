@@ -60,7 +60,11 @@ const SidebarHeader = ({
           <h1 data-cy="h1" className={`text-xl ${styles.title}`}>
             {header}
           </h1>
-          <ChevronToggle isOpen={isOpen} toggleOpen={toggleOpen} />
+          <ChevronToggle
+            isOpen={isOpen}
+            toggleOpen={toggleOpen}
+            label={header}
+          />
         </div>
 
         <Link

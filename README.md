@@ -1,5 +1,7 @@
 # Setlist Builder (Gig Simulator)
 
+[![CI](https://github.com/PatrickDonohoe/gig_simulator/actions/workflows/ci.yml/badge.svg)](https://github.com/PatrickDonohoe/gig_simulator/actions/workflows/ci.yml)
+
 A setlist planner for working musicians. Build a library of songs, drag them
 into a setlist, plan the transitions between them, and see the total gig time
 update as you go.

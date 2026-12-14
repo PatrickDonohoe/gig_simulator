@@ -30,7 +30,11 @@ const ResultsTile = ({ song }: ResultsTileProps) => {
           <span className="text-text-main">{song.title}</span>
         </div>
 
-        <Link to={`track/${song.id}`} className="hover:text-accent">
+        <Link
+          to={`track/${song.id}`}
+          data-cy={`tile-select-${song.id}`}
+          className="hover:text-accent"
+        >
           Select
         </Link>
       </div>
