@@ -99,7 +99,7 @@ describe('page and sidebar scrolling', () => {
       expect(
         nestedScrollers.map(describeEl),
         'panels other than sidebar lists scrolling on their own',
-      ).to.be.empty;
+      ).to.have.lengthOf(0);
     });
   };
 
