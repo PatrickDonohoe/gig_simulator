@@ -11,9 +11,10 @@ import { getSetlist } from '@/utils/setlist_storage/setlistStorage';
 import SetlistReviewForm from '@/features/review_setlists/view/SetlistReviewForm';
 import ReviewSetlistsIndex from '@/features/review_setlists/view/ReviewSetlistsIndex';
 import PerformancePage from '@/features/performance/PerformancePage';
-
-const LIBRARY_VIEWS = ['tile', 'list'] as const;
-export type LibraryView = (typeof LIBRARY_VIEWS)[number];
+import {
+  LIBRARY_VIEWS,
+  type LibraryView,
+} from '@/features/songs_library/constants/libraryViews';
 
 export const DashRoutes: RouteObject[] = [
   { index: true, element: <Navigate to="create" replace /> },

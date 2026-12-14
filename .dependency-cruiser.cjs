@@ -60,6 +60,9 @@ module.exports = {
     tsConfig: { fileName: 'tsconfig.app.json' }, // resolves @/* etc.
 
     enhancedResolveOptions: {
+      // Required for packages that only declare entry points via "exports"
+      // (e.g. react-router v8); conditionNames below has no effect without it.
+      exportsFields: ['exports'],
       extensions: ['.ts', '.tsx', '.js', '.jsx', '.json'],
       mainFields: ['module', 'main', 'types', 'typings'],
       conditionNames: ['import', 'require', 'node', 'default', 'types'],

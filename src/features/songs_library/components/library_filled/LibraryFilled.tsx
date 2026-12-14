@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { useEffect } from 'react';
 
-import type { LibraryView } from '@/routes/DashRoutes';
+import type { LibraryView } from '@/features/songs_library/constants/libraryViews';
 import useSort from '@/features/songs_library/hooks/sorting/useSort';
 import LibraryListView from '@/features/songs_library/components/library_view/list_view/LibraryListView';
 import LibraryTileView from '@/features/songs_library/components/library_view/tile_view/LibraryTileView';

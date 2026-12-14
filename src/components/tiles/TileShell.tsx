@@ -1,5 +1,5 @@
 import DropEdge from '@/components/setlist/DropEdge';
-import type { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/dist/types/types';
+import type { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/types';
 
 interface TileShellProps {
   label: 'Song' | 'Transition';

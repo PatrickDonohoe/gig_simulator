@@ -11,7 +11,7 @@ import {
   attachClosestEdge,
   extractClosestEdge,
 } from '@atlaskit/pragmatic-drag-and-drop-hitbox/closest-edge';
-import type { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/dist/types/types';
+import type { Edge } from '@atlaskit/pragmatic-drag-and-drop-hitbox/types';
 
 // Shared drag payloads. Every draggable/drop target in the setlist editor uses
 // one of these shapes so the single monitor in useSetlist can branch on
