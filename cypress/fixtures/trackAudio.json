@@ -1,0 +1,16 @@
+{
+  "id": "86f86f5b-8af6-448c-9eea-a9d1ee1ccdf1",
+  "href": "https://reccobeats.com/docs/apis/get-track-audio-features",
+  "isrc": "isrcid",
+  "acousticness": 0.5,
+  "danceability": 0.5,
+  "energy": 0.5,
+  "instrumentalness": 0.5,
+  "key": 2,
+  "liveness": 0.5,
+  "loudness": -20,
+  "mode": 0,
+  "speechiness": 0.5,
+  "tempo": 180,
+  "valence": 0.5
+}

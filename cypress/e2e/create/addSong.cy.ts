@@ -1,4 +1,11 @@
 describe('adding song to library', () => {
+  const reccoUrl = 'https://api.reccobeats.com/v1/track/';
+  beforeEach(() => {
+    cy.intercept('GET', `${reccoUrl}search*`, {
+      fixture: 'searchResults.json',
+    }).as('searchTracks');
+  });
+
   it('loads the page with the modal closed', () => {
     cy.visit('/dash/create');
     cy.getByData('page').should('exist');
@@ -22,10 +29,6 @@ describe('adding song to library', () => {
       seconds: 30,
     };
 
-    cy.intercept('GET', 'https://api.reccobeats.com/v1/track/search*', {
-      fixture: 'searchResults.json',
-    }).as('searchTracks');
-
     cy.visit('/dash/create');
     cy.get('#sidebar-header-button').click();
     cy.url().should('include', 'add-song');
@@ -35,7 +38,6 @@ describe('adding song to library', () => {
     );
     cy.get('#title').type(song.title);
     cy.get('#search-submit').click();
-    cy.get('#song-searchbar').submit();
 
     // 1. The argument reached handleSearch -> URL params
     cy.location('search').should('include', `searchText=${song.title}`);
@@ -48,24 +50,13 @@ describe('adding song to library', () => {
       });
   });
 
-  it('loads results when the searchbar input is submitted and results were returned from the db', () => {
-    cy.intercept('GET', 'https://api.reccobeats.com/v1/track/search*', {
-      fixture: 'searchResults.json',
-    }).as('searchTracks');
-
-    cy.visit('/dash/create/add-song?searchText=sonata&sort=asc');
-    cy.get('#search-results').should('exist');
-  });
-
   context('md breakpoint and above', () => {
     beforeEach(() => {
       cy.viewport('ipad-2'); // tailwind's md breakpoint
-      cy.intercept('GET', 'https://api.reccobeats.com/v1/track/search*', {
-        fixture: 'searchResults.json',
-      }).as('searchTracks');
       cy.visit('/dash/create/add-song?searchText=sonata');
       cy.wait('@searchTracks');
     });
+
     it('shows results as a table when the viewport is above a medium breakpoint', () => {
       cy.get('#results-table').should('be.visible');
       cy.get('#stacked-cards').should('not.be.visible');
@@ -82,29 +73,71 @@ describe('adding song to library', () => {
         '03:40',
       );
     });
+
+    it('loads the song form upon selection of a search result', () => {
+      const id = '86f86f5b-8af6-448c-9eea-a9d1ee1ccdf1';
+      cy.intercept('GET', `${reccoUrl}${id}`, {
+        fixture: 'track.json',
+      }).as('getTrack');
+      cy.intercept('GET', `${reccoUrl}${id}/audio-features`, {
+        fixture: 'trackAudio.json',
+      }).as('getAudio');
+
+      cy.get(`#select-${id}`).click();
+      cy.wait(['@getTrack', '@getAudio']);
+
+      cy.url().should('include', `track/${id}`);
+      cy.getByData('song_form').should('be.visible');
+      cy.getByData('input-title').should('have.value', 'Sonata');
+    });
   });
 
   context('below md breakpoint', () => {
     beforeEach(() => {
       cy.viewport('iphone-x'); // below tailwind's md breakpoint
-      cy.intercept('GET', 'https://api.reccobeats.com/v1/track/search*', {
-        fixture: 'searchResults.json',
-      }).as('searchTracks');
       cy.visit('/dash/create/add-song?searchText=sonata');
       cy.wait('@searchTracks');
     });
+
     it('shows results as a set of stacked cards when the viewport is below a medium breakpoint', () => {
       cy.get('#results-tile-86f86f5b-8af6-448c-9eea-a9d1ee1ccdf1').should(
         'be.visible',
       );
     });
+
+    it('loads the song form upon selection of a search result', () => {
+      const id = '86f86f5b-8af6-448c-9eea-a9d1ee1ccdf1';
+      cy.intercept('GET', `${reccoUrl}${id}`, {
+        fixture: 'track.json',
+      }).as('getTrack');
+      cy.intercept('GET', `${reccoUrl}${id}/audio-features`, {
+        fixture: 'trackAudio.json',
+      }).as('getAudio');
+
+      cy.getByData(`tile-select-${id}`).click();
+      cy.wait(['@getTrack', '@getAudio']);
+
+      cy.url().should('include', `track/${id}`);
+      cy.getByData('song_form').should('be.visible');
+      cy.getByData('input-title').should('have.value', 'Sonata');
+    });
   });
 
-  it(
-    'shows no results found when the db does not return any results upon searchbar submit',
-  );
 
-  it('loads the song form upon selection of a search result');
+
+  it('shows no results found when the db does not return any results upon searchbar submit', () => {
+    cy.intercept('GET', `${reccoUrl}search*`, {
+      fixture: 'noResults.json',
+    }).as('noResults');
+    cy.visit('/dash/create/add-song?searchText=asdfasd;flkjasdf');
+    cy.wait('@noResults');
+
+    cy.get('#no-results').should('be.visible');
+    cy.getByData('not-found').should(
+      'contain.text',
+      'No songs found for "asdfasd;flkjasdf". Click below to create your own.',
+    );
+  });
 });
 
 describe('song form duration inputs', () => {
