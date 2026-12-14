@@ -10,7 +10,7 @@ const Navbar = () => {
   return (
     <nav
       id="navbar"
-      aria-label='Main'
+      aria-label="Main"
       className="mx-4 flex max-w-164 grow items-center justify-around bg-bg-main py-2"
     >
       <NavbarLink

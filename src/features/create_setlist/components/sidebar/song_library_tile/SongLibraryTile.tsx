@@ -92,7 +92,7 @@ const SongLibraryTile = ({
       <button
         aria-label={`Add ${song.title} to setlist`}
         className="w-11"
-        type='button'
+        type="button"
         ref={setReference}
         {...getReferenceProps()}
       >

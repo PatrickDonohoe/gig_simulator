@@ -9,7 +9,9 @@ import { Link } from 'react-router';
 const NoResults = ({ searchText }: { searchText: string }) => {
   return (
     <div id="no-results" className="flex flex-col items-center gap-4">
-      <p data-cy="not-found">No songs found for "{searchText}". Click below to create your own.</p>
+      <p data-cy="not-found">
+        No songs found for "{searchText}". Click below to create your own.
+      </p>
 
       <Link
         to={`new/${searchText}`}

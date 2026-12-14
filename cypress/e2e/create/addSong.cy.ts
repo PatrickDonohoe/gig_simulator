@@ -123,8 +123,6 @@ describe('adding song to library', () => {
     });
   });
 
-
-
   it('shows no results found when the db does not return any results upon searchbar submit', () => {
     cy.intercept('GET', `${reccoUrl}search*`, {
       fixture: 'noResults.json',
