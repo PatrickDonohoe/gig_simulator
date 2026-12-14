@@ -20,13 +20,13 @@ jobs:
     name: Lint, test & build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 12.26.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24.23.0
           cache: pnpm
@@ -54,29 +54,33 @@ jobs:
     needs: checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 12.26.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24.23.0
           cache: pnpm
 
       # Installs dependencies (and caches the Cypress binary), starts the dev
       # server, waits for it, then runs the e2e specs in Chrome.
+      # 127.0.0.1 rather than localhost: on recent Node versions "localhost"
+      # can resolve to IPv6 (::1) for one process and IPv4 for another, so the
+      # readiness check and Cypress could miss the dev server.
       - name: Run Cypress
-        uses: cypress-io/github-action@v6
+        uses: cypress-io/github-action@v7
         with:
-          start: pnpm dev
-          wait-on: http://localhost:5173
+          start: pnpm dev --host 127.0.0.1
+          wait-on: http://127.0.0.1:5173
+          config: baseUrl=http://127.0.0.1:5173
           browser: chrome
 
       - name: Upload screenshots on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cypress-screenshots
           path: cypress/screenshots
