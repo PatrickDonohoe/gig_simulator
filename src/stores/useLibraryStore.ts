@@ -4,8 +4,12 @@ import type { SongType } from '@/types/SongType';
 import {
   getAllSongs,
   saveSong,
+  saveSongs,
   deleteSong as deleteSongFromStorage,
 } from '@/utils/songStorage';
+import { saveSetlists } from '@/utils/setlist_storage/setlistStorage';
+import { DEMO_SONGS } from '@/utils/demo_library/demoSongs';
+import { DEMO_SETLISTS } from '@/utils/demo_library/demoSetlists';
 
 type LoadStatus = 'idle' | 'ready' | 'loading' | 'error';
 
@@ -17,6 +21,7 @@ interface LibraryStore {
   updateSong: (song: SongType) => void;
   addSong: (song: SongType) => void;
   deleteSong: (id: string) => void;
+  loadDemoLibrary: () => void;
 }
 
 export const useLibraryStore = create<LibraryStore>((set, get) => ({
@@ -60,5 +65,20 @@ export const useLibraryStore = create<LibraryStore>((set, get) => ({
     set((state) => ({
       librarySongs: state.librarySongs.filter((song) => song.id !== id),
     }));
+  },
+
+  loadDemoLibrary: () => {
+    saveSongs(DEMO_SONGS);
+    // setlists are read straight from storage by the review page
+    saveSetlists(DEMO_SETLISTS);
+    set((state) => {
+      const existing = new Set(state.librarySongs.map((s) => s.id));
+      return {
+        librarySongs: [
+          ...state.librarySongs,
+          ...DEMO_SONGS.filter((s) => !existing.has(s.id)),
+        ],
+      };
+    });
   },
 }));
