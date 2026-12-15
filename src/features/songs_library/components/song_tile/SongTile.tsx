@@ -24,7 +24,6 @@ export interface SongTileProps {
 }
 
 const SongTile = ({ song }: SongTileProps) => {
-  
   const formattedTime = timeBreakdown(song.duration);
 
   return (
@@ -37,13 +36,10 @@ const SongTile = ({ song }: SongTileProps) => {
           id="title-container"
           className="flex items-center gap-2 p-1 text-center text-lg"
         >
-          <Title className="size-8" />{' '}
-          <span id="song-title">
-            {song.title}
-          </span>
+          <Title className="size-8" /> <span id="song-title">{song.title}</span>
         </div>
-        
-        <div className='flex gap-2'>
+
+        <div className="flex gap-2">
           <Dialog song={song} />
 
           {/* This link will open the (edit) song form. */}

@@ -4,7 +4,7 @@ describe('Delete a song from the library', () => {
     cy.get('#load-demo-library').click();
     cy.getByData('delete-button-demo-14').click();
     cy.getByData('delete-dialog').should('be.visible');
-  }
+  };
 
   it('closes the modal when clicked outside of', () => {
     visitLibrary();
@@ -34,15 +34,13 @@ describe('Delete a song from the library', () => {
 
     cy.getByData('delete-dialog').click('top');
     cy.getByData('delete-dialog').should('be.visible');
-  })
+  });
 
   it('removes the song from the library and closes the modal when the "Confirm" button is clicked', () => {
     visitLibrary();
 
     cy.getByData('confirm-button').click();
     cy.getByData('tile-demo-14').should('not.exist');
-    cy.get('#tile-view')
-      .children()
-      .should('have.length', 21);
+    cy.get('#tile-view').children().should('have.length', 21);
   });
-})
+});
