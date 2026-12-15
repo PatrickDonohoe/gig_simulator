@@ -34,6 +34,15 @@ export const saveSetList = (setlist: SubmitSetlistType): void => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
 };
 
+// save several setlists with a single read/write of local storage
+export const saveSetlists = (setlists: SubmitSetlistType[]): void => {
+  const all = parseSetlistRecord();
+  setlists.forEach((setlist) => {
+    all[setlist.setlistId] = setlist;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+};
+
 export const getSetlist = (setlistId: string): SubmitSetlistType | undefined =>
   parseSetlistRecord()[setlistId];
 

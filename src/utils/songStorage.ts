@@ -30,6 +30,15 @@ export const saveSong = (song: SongType): void => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
 };
 
+// save several songs with a single read/write of local storage
+export const saveSongs = (songs: SongType[]): void => {
+  const all = parseSong();
+  songs.forEach((song) => {
+    all[song.id] = song;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+};
+
 export const getSong = (id: string): SongType | undefined => parseSong()[id];
 
 export const getAllSongs = (): SongType[] => Object.values(parseSong());

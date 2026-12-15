@@ -1,13 +1,12 @@
 import { useState } from 'react';
 
-import NoDataFound from '@/components/NoDataFound';
 import type { SongType } from '@/types/SongType';
 import SidebarShell from '@/layouts/components/SidebarShell';
 import { useContainerDrop } from '@/hooks/use_setlist/useDndTile';
 import SongLibraryTile from '@/features/create_setlist/components/sidebar/song_library_tile/SongLibraryTile';
 import type { UseFieldArrayInsert } from 'react-hook-form';
 import type { FormValues } from '@/hooks/use_setlist/useSetlist';
-// import SongSearchbar from '@/components/song_searchbar/SongSearchbar';
+import LibraryEmpty from '@/features/songs_library/components/library_empty/LibraryEmpty';
 
 /**
  * The song library. Shows every library song that isn't already in the setlist
@@ -71,7 +70,7 @@ const SongLibrarySidebar = ({
             />
           ))
         ) : (
-          <NoDataFound text="No songs to place. Add one, or drag a song back here from the setlist." />
+          <LibraryEmpty />
         )}
       </div>
     </SidebarShell>

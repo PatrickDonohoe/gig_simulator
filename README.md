@@ -6,7 +6,7 @@ A setlist planner for working musicians. Build a library of songs, drag them
 into a setlist, plan the transitions between them, and see the total gig time
 update as you go.
 
-<!-- TODO: add live demo link -->
+Live demo: <https://gig-simulator.vercel.app/>
 <!-- TODO: add screenshot or GIF of drag-and-drop setlist building -->
 
 ## Why offline-first?
