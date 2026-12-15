@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { useLibraryStore } from '@/stores/useLibraryStore';
 
 const buttonClasses =
-  'border-text-text-main rounded-md border-2 bg-bg-main/80 px-2 py-1 hover:bg-bg-surface hover:shadow-lg';
+  'border-text-main rounded-md border-2 bg-bg-main/80 px-2 py-1 hover:bg-bg-surface hover:shadow-lg';
 
 const LibraryEmpty = () => {
   const loadDemoLibrary = useLibraryStore((state) => state.loadDemoLibrary);

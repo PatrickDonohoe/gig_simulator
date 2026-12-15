@@ -282,12 +282,21 @@ describe('perform a saved setlist', () => {
       openPerformFromReview();
 
       cy.get('#page-layout-content').then(($content) => {
-        const contentRect = $content[0].getBoundingClientRect();
+        const el = $content[0];
+        const outer = el.getBoundingClientRect();
+
+        // Area the children can use: the scrollbar gutter (and any border) is excluded.
+        const contentArea = {
+          top: outer.top + el.clientTop,
+          left: outer.left + el.clientLeft,
+          width: el.clientWidth,
+          height: el.clientHeight,
+        }
 
         cy.getByData('perform-view')
           .should('be.visible')
           .then(($sheet) => {
-            expectRectToMatch($sheet[0].getBoundingClientRect(), contentRect);
+            expectRectToMatch($sheet[0].getBoundingClientRect(), contentArea);
           });
       });
 
