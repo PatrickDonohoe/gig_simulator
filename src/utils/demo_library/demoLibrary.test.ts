@@ -7,7 +7,9 @@ import { DEMO_SETLISTS } from '@/utils/demo_library/demoSetlists';
 
 describe('demo library data', () => {
   it('has valid songs with unique ids', () => {
-    DEMO_SONGS.forEach((song) => expect(SongTypeSchema.parse(song)).toBeTruthy());
+    DEMO_SONGS.forEach((song) =>
+      expect(SongTypeSchema.parse(song)).toBeTruthy(),
+    );
     const ids = DEMO_SONGS.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
   });

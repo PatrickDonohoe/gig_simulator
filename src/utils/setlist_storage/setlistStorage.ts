@@ -43,7 +43,7 @@ export const saveSetlists = (setlists: SubmitSetlistType[]): void => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
 };
 
-export const getSetlist =(setlistId: string): SubmitSetlistType | undefined =>
+export const getSetlist = (setlistId: string): SubmitSetlistType | undefined =>
   parseSetlistRecord()[setlistId];
 
 export const getAllSetLists = (): SubmitSetlistType[] =>

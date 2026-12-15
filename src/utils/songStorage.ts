@@ -39,7 +39,7 @@ export const saveSongs = (songs: SongType[]): void => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
 };
 
-export const getSong =(id: string): SongType | undefined => parseSong()[id];
+export const getSong = (id: string): SongType | undefined => parseSong()[id];
 
 export const getAllSongs = (): SongType[] => Object.values(parseSong());
 

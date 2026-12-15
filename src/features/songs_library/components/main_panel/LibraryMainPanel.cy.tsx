@@ -90,9 +90,7 @@ describe('<LibraryMainPanel>', () => {
       const storedSetlists = JSON.parse(
         localStorage.getItem('setlists') ?? '{}',
       );
-      expect(Object.keys(storedSetlists)).to.have.length(
-        DEMO_SETLISTS.length,
-      );
+      expect(Object.keys(storedSetlists)).to.have.length(DEMO_SETLISTS.length);
     });
   });
 });

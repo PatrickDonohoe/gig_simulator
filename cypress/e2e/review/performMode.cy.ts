@@ -291,7 +291,7 @@ describe('perform a saved setlist', () => {
           left: outer.left + el.clientLeft,
           width: el.clientWidth,
           height: el.clientHeight,
-        }
+        };
 
         cy.getByData('perform-view')
           .should('be.visible')
