@@ -12,6 +12,7 @@ import {
   timeBreakdown,
   formatDuration,
 } from '@/utils/add_time/addTimeDurations';
+import Dialog from '@/features/songs_library/components/song_tile/Dialog';
 
 /**
  * @param song Data for the mapped song.
@@ -23,6 +24,7 @@ export interface SongTileProps {
 }
 
 const SongTile = ({ song }: SongTileProps) => {
+  
   const formattedTime = timeBreakdown(song.duration);
 
   return (
@@ -36,18 +38,23 @@ const SongTile = ({ song }: SongTileProps) => {
           className="flex items-center gap-2 p-1 text-center text-lg"
         >
           <Title className="size-8" />{' '}
-          <span id="song-title" className="text-text-main">
+          <span id="song-title">
             {song.title}
           </span>
         </div>
-        {/* This button will open the (edit) song form. */}
-        <Link
-          to={`edit-song/${song.id}`}
-          id={`edit-${song.id}`}
-          className="col-start-3 justify-self-end hover:text-accent"
-        >
-          <Pencil className="size-8" />
-        </Link>
+        
+        <div className='flex gap-2'>
+          <Dialog song={song} />
+
+          {/* This link will open the (edit) song form. */}
+          <Link
+            to={`edit-song/${song.id}`}
+            id={`edit-${song.id}`}
+            className="hover:text-accent"
+          >
+            <Pencil className="size-8" />
+          </Link>
+        </div>
       </div>
 
       <div
