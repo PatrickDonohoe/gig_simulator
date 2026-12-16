@@ -129,5 +129,5 @@ describe('all changes between list and tile views on the library page', () => {
 
     cy.url().should('include', 'add-song');
     cy.get('#song-search-step').should('be.visible');
-  })
+  });
 });

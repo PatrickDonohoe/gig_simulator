@@ -35,7 +35,7 @@ const LibraryFilled = () => {
       >
         <header
           id="body-header"
-          className="flex justify-between w-full items-center p-1 pb-4"
+          className="flex w-full items-center justify-between p-1 pb-4"
         >
           <div
             id="view-switching-buttons"
