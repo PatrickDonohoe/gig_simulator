@@ -25,7 +25,7 @@ const LibraryListView = ({
     <div id="list-view" className="flex flex-col gap-16">
       <table
         id="list-table"
-        className="overflow-y-auto border-2 border-text-main w-full"
+        className="w-full overflow-y-auto border-2 border-text-main"
       >
         <thead className="border-b-2 border-text-main">
           <tr

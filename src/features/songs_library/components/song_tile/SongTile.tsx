@@ -36,7 +36,10 @@ const SongTile = ({ song }: SongTileProps) => {
           id="title-container"
           className="flex items-center gap-2 p-1 text-center text-lg"
         >
-          <Title className="size-8" /> <span id="song-title" className='text-wrap'>{song.title}</span>
+          <Title className="size-8" />{' '}
+          <span id="song-title" className="text-wrap">
+            {song.title}
+          </span>
         </div>
 
         <div className="flex gap-2">

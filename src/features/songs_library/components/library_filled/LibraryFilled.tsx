@@ -27,7 +27,7 @@ const LibraryFilled = () => {
   return (
     <div
       id="library-filled"
-      className="flex grow w-full max-w-4xl flex-col gap-4 bg-bg-main text-text-main"
+      className="flex w-full max-w-4xl grow flex-col gap-4 bg-bg-main text-text-main"
     >
       <div
         id="library-filled-body"
@@ -75,7 +75,7 @@ const LibraryFilled = () => {
           </Link>
         </header>
 
-        <div id="library-filled-view-container" className=" bg-accent p-4">
+        <div id="library-filled-view-container" className="bg-accent p-4">
           {view === 'tile' ? (
             <LibraryTileView results={sorted} />
           ) : view === 'list' ? (
