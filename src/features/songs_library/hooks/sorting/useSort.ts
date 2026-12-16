@@ -4,10 +4,7 @@ import type { SongType } from '@/types/SongType';
 import compareValues from '@/utils/compareValues';
 import { useLibraryStore } from '@/stores/useLibraryStore';
 
-/**
- *
- * @returns Filtered, sorted results from the library.
- */
+/** @returns Filtered, sorted results from the library. */
 
 type ColumnType = Exclude<keyof SongType, 'id'>;
 
