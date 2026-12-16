@@ -27,7 +27,7 @@ const LibraryFilled = () => {
   return (
     <div
       id="library-filled"
-      className="flex grow flex-col gap-4 bg-bg-main text-text-main"
+      className="flex grow w-full max-w-4xl flex-col gap-4 bg-bg-main text-text-main"
     >
       <div
         id="library-filled-body"
@@ -44,7 +44,7 @@ const LibraryFilled = () => {
             <Link
               id="tile-link"
               to={`${paths.library}/tile`}
-              className={`relative z-10 flex items-center bg-bg-main px-2 ${view === 'tile' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
+              className={`relative z-10 flex items-center bg-bg-main px-2 max-sm:text-accent ${view === 'tile' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
             >
               <Tile className="size-8" />
             </Link>
@@ -75,7 +75,7 @@ const LibraryFilled = () => {
           </Link>
         </header>
 
-        <div id="library-filled-view-container" className="grow bg-accent p-4">
+        <div id="library-filled-view-container" className=" bg-accent p-4">
           {view === 'tile' ? (
             <LibraryTileView results={sorted} />
           ) : view === 'list' ? (

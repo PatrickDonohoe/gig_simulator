@@ -15,7 +15,18 @@ import Trash from '@icons/trash-can-svgrepo-com.svg?react';
 import type { SongType } from '@/types/SongType';
 import { useLibraryStore } from '@/stores/useLibraryStore';
 
-const Dialog = ({ song }: { song: SongType }) => {
+interface DialogProps {
+  song: SongType;
+  /** Overrides the trigger's data-cy when the same song renders twice. */
+  triggerDataCy?: string;
+  iconClassName?: string;
+}
+
+const Dialog = ({
+  song,
+  triggerDataCy = `delete-button-${song.id}`,
+  iconClassName = 'size-8',
+}: DialogProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const {
@@ -51,12 +62,12 @@ const Dialog = ({ song }: { song: SongType }) => {
       <button
         ref={setReference}
         {...getReferenceProps()}
-        data-cy={`delete-button-${song.id}`}
+        data-cy={triggerDataCy}
         aria-label={`Delete ${song.title}`}
         type="button"
         className="hover:text-accent"
       >
-        <Trash aria-hidden className="size-8" />
+        <Trash aria-hidden className={iconClassName} />
       </button>
       <FloatingPortal>
         {isOpen && (

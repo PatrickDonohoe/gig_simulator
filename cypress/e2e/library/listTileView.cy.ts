@@ -83,6 +83,39 @@ describe('all changes between list and tile views on the library page', () => {
     cy.get('#list-view').should('not.exist');
   });
 
+  it('opens the edit song form from a list view row', () => {
+    cy.visit('/dash/library/list', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem(
+          'songs',
+          JSON.stringify({ [song1.id]: song1, [song2.id]: song2 }),
+        );
+      },
+    });
+
+    cy.get(`#row-edit-${song1.id}`).click();
+    cy.url().should('include', `/dash/library/list/edit-song/${song1.id}`);
+  });
+
+  it('deletes a song from a list view row', () => {
+    cy.visit('/dash/library/list', {
+      onBeforeLoad(win) {
+        win.localStorage.setItem(
+          'songs',
+          JSON.stringify({ [song1.id]: song1, [song2.id]: song2 }),
+        );
+      },
+    });
+
+    cy.getByData(`row-delete-button-${song1.id}`).click();
+    cy.getByData('delete-dialog').should('be.visible');
+    cy.getByData('confirm-button').click();
+
+    cy.getByData('delete-dialog').should('not.exist');
+    cy.get(`#list-table tr#${song1.id}`).should('not.exist');
+    cy.get(`#list-table tr#${song2.id}`).should('be.visible');
+  });
+
   it('shows the empty library message when there are no songs in the library', () => {
     cy.visit('/dash/library');
     cy.get('#library-empty').should('be.visible');

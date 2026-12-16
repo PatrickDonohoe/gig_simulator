@@ -7,7 +7,7 @@ interface TileViewProps {
 
 const LibraryTileView = ({ results }: TileViewProps) => {
   return (
-    <ul id="tile-view" className="flex flex-col gap-4">
+    <ul id="tile-view" className="flex flex-col items-center gap-4">
       {results.map((tile) => (
         <SongTile key={tile.id} song={tile} />
       ))}
