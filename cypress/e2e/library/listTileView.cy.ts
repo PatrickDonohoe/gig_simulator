@@ -110,4 +110,24 @@ describe('all changes between list and tile views on the library page', () => {
       cy.get('#library-filled').should('not.exist');
     });
   });
+
+  it('navigates to the add song form from an empty library', () => {
+    cy.visit('/dash/library');
+    cy.get('#library-empty').should('be.visible');
+    cy.get('#add-song').click();
+
+    cy.url().should('include', 'add-song');
+    cy.get('#song-search-step').should('be.visible');
+  });
+
+  it('navigates to the add song form from a filled library', () => {
+    cy.visit('/dash/library');
+    cy.get('#library-empty').should('be.visible');
+    cy.get('#load-demo-library').click();
+    cy.get('#library-filled').should('be.visible');
+    cy.get('#add-song-header').click();
+
+    cy.url().should('include', 'add-song');
+    cy.get('#song-search-step').should('be.visible');
+  })
 });

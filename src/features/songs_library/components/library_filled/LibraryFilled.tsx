@@ -33,13 +33,13 @@ const LibraryFilled = () => {
         id="library-filled-body"
         className="flex w-full grow flex-col divide-border-bold border-border-bold p-4 shadow-2xl dark:shadow-gray-600"
       >
-        <div
+        <header
           id="body-header"
-          className="grid w-full grid-cols-3 items-center p-1 pb-4"
+          className="flex justify-between w-full items-center p-1 pb-4"
         >
           <div
             id="view-switching-buttons"
-            className="flex justify-self-start overflow-hidden rounded-md border-2 border-border-bold bg-bg-main text-text-main shadow-xl"
+            className="flex overflow-hidden rounded-md border-2 border-border-bold bg-bg-main text-text-main shadow-xl"
           >
             <Link
               id="tile-link"
@@ -65,7 +65,15 @@ const LibraryFilled = () => {
           <h3 className="text-center text-xl font-semibold text-shadow-lg">
             Songs
           </h3>
-        </div>
+
+          <Link
+            to="add-song"
+            id="add-song-header"
+            className="rounded-md border-2 border-text-main bg-bg-main/80 px-2 py-1 hover:bg-bg-surface hover:shadow-lg"
+          >
+            Add Song
+          </Link>
+        </header>
 
         <div id="library-filled-view-container" className="grow bg-accent p-4">
           {view === 'tile' ? (
