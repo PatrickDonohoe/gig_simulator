@@ -12,6 +12,7 @@ import {
   timeBreakdown,
   formatDuration,
 } from '@/utils/add_time/addTimeDurations';
+import Dialog from '@/features/songs_library/components/song_tile/Dialog';
 
 /**
  * @param song Data for the mapped song.
@@ -28,7 +29,7 @@ const SongTile = ({ song }: SongTileProps) => {
   return (
     <li
       id={`tile-${song.id}`}
-      className="flex max-w-160 flex-col gap-4 divide-y-2 divide-text-main rounded-md border-2 border-border-bold bg-bg-main px-4 py-2 text-text-main"
+      className="flex w-full max-w-160 flex-col gap-4 divide-y-2 divide-text-main rounded-md border-2 border-border-bold bg-bg-main px-4 py-2 text-text-main"
     >
       <div className="flex items-center justify-between pb-4">
         <div
@@ -36,18 +37,23 @@ const SongTile = ({ song }: SongTileProps) => {
           className="flex items-center gap-2 p-1 text-center text-lg"
         >
           <Title className="size-8" />{' '}
-          <span id="song-title" className="text-text-main">
+          <span id="song-title" className="text-wrap">
             {song.title}
           </span>
         </div>
-        {/* This button will open the (edit) song form. */}
-        <Link
-          to={`edit-song/${song.id}`}
-          id={`edit-${song.id}`}
-          className="col-start-3 justify-self-end hover:text-accent"
-        >
-          <Pencil className="size-8" />
-        </Link>
+
+        <div className="flex gap-2">
+          <Dialog song={song} />
+
+          {/* This link will open the (edit) song form. */}
+          <Link
+            to={`edit-song/${song.id}`}
+            id={`edit-${song.id}`}
+            className="hover:text-accent"
+          >
+            <Pencil className="size-8" />
+          </Link>
+        </div>
       </div>
 
       <div

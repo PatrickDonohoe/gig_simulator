@@ -4,12 +4,7 @@ import type { SongType } from '@/types/SongType';
 import compareValues from '@/utils/compareValues';
 import { useLibraryStore } from '@/stores/useLibraryStore';
 
-/**
- * Temporary stub that will be replaced when the display components are
- * finished.
- *
- * @returns Filtered, sorted results from the library.
- */
+/** @returns Filtered, sorted results from the library. */
 
 type ColumnType = Exclude<keyof SongType, 'id'>;
 
@@ -38,7 +33,7 @@ const useSort = () => {
   const sortItems = useCallback(
     (list: SongType[]) =>
       [...list].sort((a, b) => {
-        const cmp = compareValues(a.key, b.key);
+        const cmp = compareValues(a[sort.key], b[sort.key]);
         return sort.dir === 'asc' ? cmp : -cmp;
       }),
     [sort],

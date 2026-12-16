@@ -27,24 +27,24 @@ const LibraryFilled = () => {
   return (
     <div
       id="library-filled"
-      className="flex grow flex-col gap-4 bg-bg-main text-text-main"
+      className="flex w-full max-w-4xl grow flex-col gap-4 bg-bg-main text-text-main"
     >
       <div
         id="library-filled-body"
         className="flex w-full grow flex-col divide-border-bold border-border-bold p-4 shadow-2xl dark:shadow-gray-600"
       >
-        <div
+        <header
           id="body-header"
-          className="grid w-full grid-cols-3 items-center p-1 pb-4"
+          className="flex w-full items-center justify-between p-1 pb-4"
         >
           <div
             id="view-switching-buttons"
-            className="flex justify-self-start overflow-hidden rounded-md border-2 border-border-bold bg-bg-main text-text-main shadow-xl"
+            className="flex overflow-hidden rounded-md border-2 border-border-bold bg-bg-main text-text-main shadow-xl"
           >
             <Link
               id="tile-link"
               to={`${paths.library}/tile`}
-              className={`relative z-10 flex items-center bg-bg-main px-2 ${view === 'tile' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
+              className={`relative z-10 flex items-center bg-bg-main px-2 max-sm:text-accent ${view === 'tile' ? 'text-accent' : 'text-text-main'} hover:bg-bg-surface`}
             >
               <Tile className="size-8" />
             </Link>
@@ -65,9 +65,17 @@ const LibraryFilled = () => {
           <h3 className="text-center text-xl font-semibold text-shadow-lg">
             Songs
           </h3>
-        </div>
 
-        <div id="library-filled-view-container" className="grow bg-accent p-4">
+          <Link
+            to="add-song"
+            id="add-song-header"
+            className="rounded-md border-2 border-text-main bg-bg-main/80 px-2 py-1 hover:bg-bg-surface hover:shadow-lg"
+          >
+            Add Song
+          </Link>
+        </header>
+
+        <div id="library-filled-view-container" className="bg-accent p-4">
           {view === 'tile' ? (
             <LibraryTileView results={sorted} />
           ) : view === 'list' ? (

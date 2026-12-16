@@ -84,11 +84,16 @@ describe('adding song to library', () => {
       }).as('getAudio');
 
       cy.get(`#select-${id}`).click();
-      cy.wait(['@getTrack', '@getAudio']);
 
+      // Don't cy.wait() on the aliases: in dev, StrictMode mounts the route
+      // twice and React Query aborts the first request, which never gets a
+      // response, so cy.wait() can hang on it. Assert on the rendered form
+      // instead; artist comes from track.json, tempo from trackAudio.json.
       cy.url().should('include', `track/${id}`);
       cy.getByData('song_form').should('be.visible');
       cy.getByData('input-title').should('have.value', 'Sonata');
+      cy.getByData('input-artists').should('have.value', 'CHOSMAN');
+      cy.getByData('input-tempo').should('have.value', '180');
     });
   });
 
@@ -115,11 +120,13 @@ describe('adding song to library', () => {
       }).as('getAudio');
 
       cy.getByData(`tile-select-${id}`).click();
-      cy.wait(['@getTrack', '@getAudio']);
 
+      // See the md test above for why this doesn't cy.wait() on the aliases.
       cy.url().should('include', `track/${id}`);
       cy.getByData('song_form').should('be.visible');
       cy.getByData('input-title').should('have.value', 'Sonata');
+      cy.getByData('input-artists').should('have.value', 'CHOSMAN');
+      cy.getByData('input-tempo').should('have.value', '180');
     });
   });
 

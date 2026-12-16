@@ -15,6 +15,7 @@ const compareValues = (
   return String(a).localeCompare(String(b), undefined, {
     numeric: true,
     sensitivity: 'base',
+    ignorePunctuation: true,
   });
 };
 
