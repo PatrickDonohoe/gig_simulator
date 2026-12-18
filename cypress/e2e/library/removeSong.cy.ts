@@ -43,4 +43,12 @@ describe('Delete a song from the library', () => {
     cy.getByData('tile-demo-14').should('not.exist');
     cy.get('#tile-view').children().should('have.length', 21);
   });
+
+  it('removes the song from associated setlists', () => {
+    visitLibrary();
+
+    cy.getByData('confirm-button').click();
+    cy.visit('/dash/review/demo-setlist-01');
+    cy.get('#tile-shell-demo-14').should('not.exist');
+  });
 });

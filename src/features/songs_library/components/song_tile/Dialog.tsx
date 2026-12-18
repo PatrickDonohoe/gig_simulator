@@ -20,10 +20,14 @@ interface DialogProps {
   /** Overrides the trigger's data-cy when the same song renders twice. */
   triggerDataCy?: string;
   iconClassName?: string;
+  setlistsList: string;
+  listLength: number;
 }
 
 const Dialog = ({
   song,
+  setlistsList,
+  listLength,
   triggerDataCy = `delete-button-${song.id}`,
   iconClassName = 'size-8',
 }: DialogProps) => {
@@ -85,6 +89,12 @@ const Dialog = ({
                 className="grid gap-4 bg-bg-surface p-4 text-center"
               >
                 <h2 id={headingId}>Delete "{song.title}"?</h2>
+                {listLength > 0 && (
+                  <div>
+                    <h3>Deleting this song will remove it from:</h3>
+                    <span>{setlistsList}</span>
+                  </div>
+                )}
                 <p id={descriptionId}>This action cannot be undone.</p>
                 <button
                   data-cy="cancel-button"

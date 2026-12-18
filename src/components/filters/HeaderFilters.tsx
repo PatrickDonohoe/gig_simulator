@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import useFilters from '@/hooks/useFilters';
 import type { FilterType } from '@/context/filters/FiltersContext';
-import Filter from '@/components/setlist/Filter';
+import Filter from '@/components/filters/Filter';
 import ChevronToggle from '@/components/buttons/ChevronToggle';
 
 const filters: FilterType[] = ['artists', 'tempo', 'duration', 'key'];

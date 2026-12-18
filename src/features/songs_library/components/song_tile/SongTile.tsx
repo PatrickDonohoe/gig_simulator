@@ -13,6 +13,7 @@ import {
   formatDuration,
 } from '@/utils/add_time/addTimeDurations';
 import Dialog from '@/features/songs_library/components/song_tile/Dialog';
+import { getSetlistsContainingSong } from '@/utils/setlist_storage/setlistStorage';
 
 /**
  * @param song Data for the mapped song.
@@ -25,6 +26,15 @@ export interface SongTileProps {
 
 const SongTile = ({ song }: SongTileProps) => {
   const formattedTime = timeBreakdown(song.duration);
+
+  const formatter = new Intl.ListFormat('en', {
+    style: 'long',
+    type: 'conjunction',
+  });
+  const setlistsWithSong = getSetlistsContainingSong(song.id).map(
+    (s) => s.setlistName,
+  );
+  const setlistsList = formatter.format(setlistsWithSong);
 
   return (
     <li
@@ -43,7 +53,11 @@ const SongTile = ({ song }: SongTileProps) => {
         </div>
 
         <div className="flex gap-2">
-          <Dialog song={song} />
+          <Dialog
+            song={song}
+            setlistsList={setlistsList}
+            listLength={setlistsList.length}
+          />
 
           {/* This link will open the (edit) song form. */}
           <Link
