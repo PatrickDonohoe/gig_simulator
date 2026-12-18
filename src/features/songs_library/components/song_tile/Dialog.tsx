@@ -54,13 +54,13 @@ const Dialog = ({
   const descriptionId = useId();
 
   const formatter = new Intl.ListFormat('en', {
-      style: 'long',
-      type: 'conjunction',
-    });
-    const setlistsWithSong = getSetlistsContainingSong(song.id).map(
-      (s) => s.setlistName,
-    );
-    const setlistsList = formatter.format(setlistsWithSong);
+    style: 'long',
+    type: 'conjunction',
+  });
+  const setlistsWithSong = getSetlistsContainingSong(song.id).map(
+    (s) => s.setlistName,
+  );
+  const setlistsList = formatter.format(setlistsWithSong);
 
   const onDelete = () => {
     deleteSong(song.id);

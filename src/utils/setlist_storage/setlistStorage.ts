@@ -64,7 +64,9 @@ export const removeSetlistSong = (setId: string, songId: string) => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
 };
 
-export const getSetlistsContainingSong = (songId: string): SubmitSetlistType[] => {
+export const getSetlistsContainingSong = (
+  songId: string,
+): SubmitSetlistType[] => {
   return getAllSetLists().filter((s) =>
     s.setlistSongs.some((r) => r.kind === 'song' && r.songId === songId),
   );

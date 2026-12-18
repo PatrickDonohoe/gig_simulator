@@ -43,9 +43,7 @@ const SongTile = ({ song }: SongTileProps) => {
         </div>
 
         <div className="flex gap-2">
-          <Dialog
-            song={song}
-          />
+          <Dialog song={song} />
 
           {/* This link will open the (edit) song form. */}
           <Link
