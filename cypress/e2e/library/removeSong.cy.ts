@@ -51,4 +51,14 @@ describe('Delete a song from the library', () => {
     cy.visit('/dash/review/demo-setlist-01');
     cy.get('#tile-shell-demo-14').should('not.exist');
   });
+
+  it('displays the correct data the second time Dialog is opened', () => {
+    visitLibrary();
+
+    cy.getByData('cancel-button').click();
+    cy.getByData('delete-button-demo-09').click();
+    cy.getByData('delete-dialog')
+      .find('h2')
+      .should('have.text', 'Delete "Billie Jean"?');
+  });
 });

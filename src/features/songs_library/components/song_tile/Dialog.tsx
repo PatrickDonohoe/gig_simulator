@@ -14,20 +14,17 @@ import {
 import Trash from '@icons/trash-can-svgrepo-com.svg?react';
 import type { SongType } from '@/types/SongType';
 import { useLibraryStore } from '@/stores/useLibraryStore';
+import { getSetlistsContainingSong } from '@/utils/setlist_storage/setlistStorage';
 
 interface DialogProps {
   song: SongType;
   /** Overrides the trigger's data-cy when the same song renders twice. */
   triggerDataCy?: string;
   iconClassName?: string;
-  setlistsList: string;
-  listLength: number;
 }
 
 const Dialog = ({
   song,
-  setlistsList,
-  listLength,
   triggerDataCy = `delete-button-${song.id}`,
   iconClassName = 'size-8',
 }: DialogProps) => {
@@ -55,6 +52,15 @@ const Dialog = ({
 
   const headingId = useId();
   const descriptionId = useId();
+
+  const formatter = new Intl.ListFormat('en', {
+      style: 'long',
+      type: 'conjunction',
+    });
+    const setlistsWithSong = getSetlistsContainingSong(song.id).map(
+      (s) => s.setlistName,
+    );
+    const setlistsList = formatter.format(setlistsWithSong);
 
   const onDelete = () => {
     deleteSong(song.id);
@@ -89,7 +95,7 @@ const Dialog = ({
                 className="grid gap-4 bg-bg-surface p-4 text-center"
               >
                 <h2 id={headingId}>Delete "{song.title}"?</h2>
-                {listLength > 0 && (
+                {setlistsList.length > 0 && (
                   <div>
                     <h3>Deleting this song will remove it from:</h3>
                     <span>{setlistsList}</span>
